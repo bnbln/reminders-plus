@@ -25,7 +25,9 @@ const STREAK_BACKGROUND_SOURCES: Record<AccentColorId, number> = {
 };
 const STREAK_BACKGROUND_MODULES = Object.values(STREAK_BACKGROUND_SOURCES);
 const HIDDEN_TRANSLATE_Y = 240;
-const VISIBLE_LAYER_OPACITY = 0.4;
+// Keep the streak colour as a bottom accent. At 40% it competed with cards,
+// text, and native overlays instead of supporting the screen hierarchy.
+const VISIBLE_LAYER_OPACITY = 0.18;
 const SOURCE_TRANSITION_DURATION_MS = 260;
 const MIN_CONTAINER_DIMENSION = 1;
 
@@ -122,7 +124,6 @@ function StreakAccentBackgroundComponent({
 }: StreakAccentBackgroundProps) {
   const { width, height } = useWindowDimensions();
   const { accentColor, reduceMotionEnabled } = useAppSettings();
-  // Temporarily keep the accent background always visible when mounted.
   const isVisible = enabled;
   const baseBackgroundColor = isDark
     ? Colors.dark.background

@@ -59,5 +59,27 @@ target 'reminds' do
       :mac_catalyst_enabled => false,
       :ccache_enabled => ccache_enabled?(podfile_properties),
     )
+
+    # fmt 11.0.2 (bundled with React Native 0.83) uses a consteval path that
+    # does not compile with the Apple Clang version shipped in Xcode 26.
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'fmt'
+
+      target.build_configurations.each do |build_configuration|
+        build_configuration.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+        build_configuration.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'FMT_USE_CONSTEVAL=0'
+      end
+    end
+
+    fmt_base_header = File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', 'base.h')
+    fmt_base_contents = File.read(fmt_base_header)
+    File.chmod(File.stat(fmt_base_header).mode | 0o200, fmt_base_header)
+    File.write(
+      fmt_base_header,
+      fmt_base_contents.sub(
+        '#if !defined(__cpp_lib_is_constant_evaluated)',
+        "#if defined(FMT_USE_CONSTEVAL)\n#elif !defined(__cpp_lib_is_constant_evaluated)"
+      )
+    )
   end
 end

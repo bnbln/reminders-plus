@@ -449,6 +449,8 @@ private final class TabBarAccessoryCoordinator: NSObject {
       return URL(string: "reminds:///task/create-modal?projectId=\(encodedProjectId)")
     case .task:
       return URL(string: "reminds:///task/create-modal")
+    case .note:
+      return URL(string: "reminds:///notes/create")
     }
   }
 
@@ -594,6 +596,7 @@ private final class AddReminderAccessoryButton: UIControl {
     case routine
     case project
     case inProject
+    case note
   }
 
   private var currentMode: Mode = .task
@@ -820,6 +823,8 @@ private final class AddReminderAccessoryButton: UIControl {
       let normalizedLabel = projectLabel?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
       let resolvedLabel = normalizedLabel.isEmpty ? fallbackLabel : normalizedLabel
       return Self.localizedInProjectTitle(resolvedLabel)
+    case .note:
+      return Self.localizedNoteTitle()
     }
   }
 
@@ -967,6 +972,37 @@ private final class AddReminderAccessoryButton: UIControl {
     if localeTag.hasPrefix("ar") { return "مشروع" }
 
     return "Project"
+  }
+
+  private static func localizedNoteTitle() -> String {
+    let localeTag = (Locale.preferredLanguages.first ?? Locale.current.identifier).lowercased()
+
+    if localeTag.hasPrefix("de") { return "Notiz hinzufügen" }
+    if localeTag.hasPrefix("es") { return "Agregar nota" }
+    if localeTag.hasPrefix("fr") { return "Ajouter une note" }
+    if localeTag.hasPrefix("pt") { return "Adicionar nota" }
+    if localeTag.hasPrefix("hi") { return "नोट जोड़ें" }
+    if localeTag.hasPrefix("zh") { return "添加备注" }
+    if localeTag.hasPrefix("ja") { return "メモを追加" }
+    if localeTag.hasPrefix("it") { return "Aggiungi nota" }
+    if localeTag.hasPrefix("sv") { return "Lägg till anteckning" }
+    if localeTag.hasPrefix("da") { return "Tilføj note" }
+    if localeTag.hasPrefix("fi") { return "Lisää muistiinpano" }
+    if localeTag.hasPrefix("pl") { return "Dodaj notatkę" }
+    if localeTag.hasPrefix("nl") { return "Notitie toevoegen" }
+    if localeTag.hasPrefix("tr") { return "Not ekle" }
+    if localeTag.hasPrefix("cs") { return "Přidat poznámku" }
+    if localeTag.hasPrefix("hu") { return "Jegyzet hozzáadása" }
+    if localeTag.hasPrefix("ro") { return "Adaugă notă" }
+    if localeTag.hasPrefix("el") { return "Προσθήκη σημείωσης" }
+    if localeTag.hasPrefix("id") { return "Tambah catatan" }
+    if localeTag.hasPrefix("vi") { return "Thêm ghi chú" }
+    if localeTag.hasPrefix("ko") { return "메모 추가" }
+    if localeTag.hasPrefix("uk") { return "Додати нотатку" }
+    if localeTag.hasPrefix("ru") { return "Добавить заметку" }
+    if localeTag.hasPrefix("ar") { return "إضافة ملاحظة" }
+
+    return "Add note"
   }
 
   private static func localizedInProjectTitle(_ label: String) -> String {

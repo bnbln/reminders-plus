@@ -4,6 +4,7 @@ export const DE_TRANSLATIONS: TranslationDict = {
   "tabs.tasks": "Aufgaben",
   "tabs.search": "Suche",
   "tabs.projects": "Projekte",
+  "tabs.notes": "Notizen",
   "tabs.test": "Test",
 
   "common.task": "Aufgabe",
@@ -311,6 +312,9 @@ export const DE_TRANSLATIONS: TranslationDict = {
   "common.time": "Uhrzeit",
   "common.unknownError": "Unbekannter Fehler",
 
+  "calendarPicker.title": "Datum auswählen",
+  "calendarPicker.done": "Fertig",
+
   "profile.title": "Profil",
   "profile.subtitle":
     "Accountdaten laufen aktuell lokal. Deinen Kaufstatus für Reminders+ kannst du hier direkt einsehen.",
@@ -613,6 +617,18 @@ export const DE_TRANSLATIONS: TranslationDict = {
     "Beispiele: Finde alle Routinen mit Standort. Erstelle Task morgen 14:00 im Projekt Arbeit. Verschiebe Einkauf nach Privat.",
   "assist.input.placeholder":
     "z.B. Erstelle Task heute 18:00 mit Standort Supermarkt",
+
+  "notes.title": "Notizen",
+  "notes.searchPlaceholder": "Notizen durchsuchen",
+  "notes.pinned": "Angepinnt",
+  "notes.all": "Alle Notizen",
+  "notes.newNote": "Neue Notiz",
+  "notes.emptyTitle": "Keine Notizen",
+  "notes.emptySubtitle": "Tippe auf das Stift-Symbol, um eine Notiz zu schreiben.",
+  "notes.placeholder.title": "Titel",
+  "notes.placeholder.body": "Notiz schreiben...",
+  "notes.deleteConfirmTitle": "Notiz löschen?",
+  "notes.deleteConfirmBody": "Diese Notiz wird gelöscht.",
 };
 
 export default DE_TRANSLATIONS;

@@ -18,7 +18,7 @@ import { isIOS26OrNewer } from "@/utils/ios-version";
 
 type TaskAccessoryContextBridge = {
   setContext?: (
-    mode: "task" | "today" | "routine" | "project" | "inProject",
+    mode: "task" | "today" | "routine" | "project" | "inProject" | "note",
     projectId?: string | null,
     projectLabel?: string | null,
     selectedDateStart?: number | null,
@@ -171,6 +171,11 @@ export default function TabLayout() {
       return;
     }
 
+    if (first === "(tabs)" && second === "notes") {
+      accessoryBridge?.setContext?.("note", null, null);
+      return;
+    }
+
     accessoryBridge?.setContext?.("task", null, null);
   }, [accessoryBridge, isIOS26Plus, routeProjectExists, routeProjectId, routeProjectName, segments]);
 
@@ -230,6 +235,15 @@ export default function TabLayout() {
               title: t("tabs.search"),
               tabBarIcon: ({ color }) => (
                 <MaterialIcons name="search" size={26} color={color} />
+              ),
+            }}
+          />
+          <Tabs.Screen
+            name="notes"
+            options={{
+              title: t("common.notes"),
+              tabBarIcon: ({ color }) => (
+                <MaterialIcons name="edit-note" size={26} color={color} />
               ),
             }}
           />
@@ -365,6 +379,28 @@ export default function TabLayout() {
               })}
             </NativeTabs.Trigger>
           )}
+
+          <NativeTabs.Trigger
+            name="notes"
+            contentStyle={{ backgroundColor: "transparent" }}
+          >
+            <NativeTabs.Trigger.Label>{t("common.notes")}</NativeTabs.Trigger.Label>
+            {Platform.select({
+              ios: (
+                <NativeTabs.Trigger.Icon
+                  sf={{
+                    default: "note.text",
+                    selected: "note.text",
+                  }}
+                />
+              ),
+              android: (
+                <NativeTabs.Trigger.Icon
+                  src={<NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="edit-note" />}
+                />
+              ),
+            })}
+          </NativeTabs.Trigger>
 
           <NativeTabs.Trigger
             name="explore"

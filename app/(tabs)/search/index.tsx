@@ -1,20 +1,23 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
-import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { TaskSwipeDraggableList } from "@/components/tasks/task-swipe-draggable-list";
-import { withAlpha } from "@/components/ui/glass-surface";
+import { GlassSurface, withAlpha } from "@/components/ui/glass-surface";
+import { SFSymbol } from "@/components/ui/sfsymbol";
 import { StreakAccentBackground } from "@/components/ui/streak-accent-background";
 import { Colors } from "@/constants/theme";
 import { useHomeFilters } from "@/context/home-filters-store";
+import { Note, useNotesStore } from "@/context/notes-store";
 import {
   createRoutineCompletionTransition,
   type Task,
   useTasksStore,
 } from "@/context/tasks-store";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { t } from "@/i18n";
+import { formatDate, getIntlLocale, t } from "@/i18n";
+import { triggerSelectionHaptic } from "@/utils/haptics";
 
 const IOS_LIGHT_BASE_BACKGROUND = "#F2F2F7";
 const IOS_LIGHT_ELEVATED_SURFACE = "#FFFFFF";
@@ -34,6 +37,7 @@ export default function SearchIndex() {
   const styles = React.useMemo(() => createStyles(theme), [theme]);
 
   const { tasks, setTasks, projects } = useTasksStore();
+  const { notes } = useNotesStore();
   const { enabledTags, showTagIcons, showCompactSubtasks } = useHomeFilters();
   const withSubtasksEnabled =
     withSubtasks === undefined ? showCompactSubtasks : withSubtasks === "1";
@@ -44,7 +48,9 @@ export default function SearchIndex() {
   );
 
   const query = typeof q === "string" ? q.trim().toLowerCase() : "";
-  const results = React.useMemo(() => {
+
+  // 1. Matching Tasks
+  const matchingTasks = React.useMemo(() => {
     if (!query) return [];
     return tasks
       .filter((t) => !t.deletedAt)
@@ -55,6 +61,35 @@ export default function SearchIndex() {
       })
       .slice(0, SEARCH_RESULT_LIMIT);
   }, [query, tasks]);
+
+  // 2. Matching Notes
+  const matchingNotes = React.useMemo(() => {
+    if (!query) return [];
+    return notes
+      .filter((n) => !n.deletedAt)
+      .filter((n) => {
+        const hay = `${n.title} ${n.content}`.toLowerCase();
+        return hay.includes(query);
+      })
+      .slice(0, 20);
+  }, [notes, query]);
+
+  // 3. Matching Projects
+  const matchingProjects = React.useMemo(() => {
+    if (!query) return [];
+    return projects
+      .filter((p) => !p.deletedAt)
+      .filter((p) => {
+        const hay = `${p.name} ${p.description ?? ""}`.toLowerCase();
+        return hay.includes(query);
+      })
+      .slice(0, 10);
+  }, [projects, query]);
+
+  const hasAnyResults =
+    matchingTasks.length > 0 ||
+    matchingNotes.length > 0 ||
+    matchingProjects.length > 0;
 
   const enabledTagsSeed = React.useMemo(
     () => Array.from(enabledTags).sort().join(","),
@@ -69,11 +104,6 @@ export default function SearchIndex() {
     (task: Task) =>
       `task-${task.id}:${rowLayoutSeed}:${task.subtitle?.length ?? 0}:${task.subtasks?.length ?? 0}:${task.notes?.length ?? 0}:${task.dueAt}:${task.dueHasTime ? 1 : 0}:${task.completedAt ?? 0}:${task.color ?? ""}`,
     [rowLayoutSeed],
-  );
-  const listRenderKey = React.useMemo(
-    () =>
-      `search:${query || "__empty__"}:${rowLayoutSeed}:${results.map((task) => keyForTask(task)).join("|")}`,
-    [keyForTask, query, results, rowLayoutSeed],
   );
 
   const onPressTask = React.useCallback(
@@ -152,62 +182,283 @@ export default function SearchIndex() {
     [setTasks],
   );
 
-  // No-op for search reordering
   const handleReorder = React.useCallback(() => {}, []);
-
   const isEmptyWithoutQuery = query.length === 0;
+
+  const glassTint = React.useMemo(
+    () => withAlpha(Colors[theme].background, isDark ? 0.16 : 0.28),
+    [isDark, theme],
+  );
+  const glassFallback = React.useMemo(
+    () => withAlpha(Colors[theme].background, isDark ? 0.7 : 0.85),
+    [isDark, theme],
+  );
+  const hairline = isDark ? "rgba(255,255,255,0.09)" : "rgba(60,60,67,0.12)";
+  const cardBorder = isDark
+    ? "rgba(255,255,255,0.12)"
+    : "rgba(60,60,67,0.14)";
 
   return (
     <View style={[styles.container, { backgroundColor: "transparent" }]}>
       <StreakAccentBackground isDark={isDark} />
       <ScrollView
-        key={listRenderKey}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
       >
-        <TaskSwipeDraggableList
-          renderMode="static"
-          animateDataLayoutChanges={false}
-          theme={theme}
-          isDark={theme === "dark"}
-          tasks={results}
-          keyForTask={keyForTask}
-          projectsById={projectsById}
-          rowStyles={styles}
-          itemSpacing={SEARCH_TASK_ITEM_SPACING}
-          contentContainerStyle={styles.listContent}
-          containerStyle={{ backgroundColor: "transparent" }}
-          empty={
-            <View style={styles.empty}>
-              <View style={styles.emptyCard}>
-                <View style={styles.emptyIconWrap}>
-                  <MaterialIcons
-                    name={isEmptyWithoutQuery ? "search" : "search-off"}
-                    size={26}
-                    color={withAlpha(Colors[theme].text, isDark ? 0.8 : 0.72)}
-                  />
-                </View>
-                <Text style={styles.emptyTitle}>
-                  {isEmptyWithoutQuery
-                    ? t("search.placeholder")
-                    : t("search.empty.noResults", { query: q ?? "" })}
-                </Text>
-                <Text style={styles.emptyText}>{t("search.empty.hint")}</Text>
+        {isEmptyWithoutQuery ? (
+          <View style={styles.empty}>
+            <GlassSurface
+              style={[styles.emptyCard, { borderColor: cardBorder }]}
+              glassEffectStyle="regular"
+              tintColor={glassTint}
+              fallbackBackgroundColor={glassFallback}
+            >
+              <View style={styles.emptyIconWrap}>
+                <MaterialIcons
+                  name="search"
+                  size={28}
+                  color={withAlpha(Colors[theme].text, isDark ? 0.8 : 0.72)}
+                />
               </View>
-            </View>
-          }
-          enabledTags={enabledTags}
-          showTaskIcons={showTagIcons}
-          showCompactSubtasks={withSubtasksEnabled}
-          onPressTask={onPressTask}
-          toggleComplete={toggleComplete}
-          toggleSubtask={toggleSubtask}
-          deleteTask={deleteTask}
-          onReorder={handleReorder}
-          sortByOrderRank={false}
-        />
+              <Text style={styles.emptyTitle}>{t("search.placeholder")}</Text>
+              <Text style={styles.emptyText}>{t("search.empty.hint")}</Text>
+            </GlassSurface>
+          </View>
+        ) : !hasAnyResults ? (
+          <View style={styles.empty}>
+            <GlassSurface
+              style={[styles.emptyCard, { borderColor: cardBorder }]}
+              glassEffectStyle="regular"
+              tintColor={glassTint}
+              fallbackBackgroundColor={glassFallback}
+            >
+              <View style={styles.emptyIconWrap}>
+                <MaterialIcons
+                  name="search-off"
+                  size={28}
+                  color={withAlpha(Colors[theme].text, isDark ? 0.8 : 0.72)}
+                />
+              </View>
+              <Text style={styles.emptyTitle}>
+                {t("search.empty.noResults", { query: q ?? "" })}
+              </Text>
+              <Text style={styles.emptyText}>{t("search.empty.hint")}</Text>
+            </GlassSurface>
+          </View>
+        ) : (
+          <View style={styles.resultsStack}>
+            {/* 1. Matching Notes Section */}
+            {matchingNotes.length > 0 && (
+              <View style={styles.resultSection}>
+                <Text style={styles.sectionHeaderLabel}>
+                  {t("common.notes").toUpperCase()} ({matchingNotes.length})
+                </Text>
+                <GlassSurface
+                  style={[styles.groupedCard, { borderColor: cardBorder }]}
+                  glassEffectStyle="regular"
+                  tintColor={glassTint}
+                  fallbackBackgroundColor={glassFallback}
+                >
+                  {matchingNotes.map((note, index) => (
+                    <React.Fragment key={note.id}>
+                      {index > 0 && (
+                        <View
+                          style={[
+                            styles.cardDivider,
+                            { backgroundColor: hairline },
+                          ]}
+                        />
+                      )}
+                      <Pressable
+                        onPress={() => {
+                          triggerSelectionHaptic();
+                          router.push(`/(tabs)/notes/${note.id}`);
+                        }}
+                        style={({ pressed }) => [
+                          styles.noteRow,
+                          pressed && styles.noteRowPressed,
+                        ]}
+                      >
+                        <View style={styles.noteIconBadge}>
+                          <SFSymbol
+                            name="note.text"
+                            fallback={
+                              <MaterialIcons
+                                name="description"
+                                size={18}
+                                color="#FF9500"
+                              />
+                            }
+                            size={16}
+                            color="#FF9500"
+                          />
+                        </View>
+                        <View style={styles.noteTextStack}>
+                          <View style={styles.noteTitleRow}>
+                            <Text
+                              style={[
+                                styles.noteTitle,
+                                { color: Colors[theme].text },
+                              ]}
+                              numberOfLines={1}
+                            >
+                              {note.title.trim() ||
+                                note.content.split("\n")[0]?.trim() ||
+                                "Notiz"}
+                            </Text>
+                            {note.pinned && (
+                              <MaterialIcons
+                                name="push-pin"
+                                size={13}
+                                color="#FF9500"
+                              />
+                            )}
+                          </View>
+                          <Text
+                            style={[
+                              styles.noteSnippet,
+                              { color: withAlpha(Colors[theme].text, 0.55) },
+                            ]}
+                            numberOfLines={1}
+                          >
+                            {note.content.replace(/\n+/g, " ").trim() ||
+                              "Kein zusätzlicher Text"}
+                          </Text>
+                        </View>
+                        <MaterialIcons
+                          name="chevron-right"
+                          size={18}
+                          color={withAlpha(Colors[theme].text, 0.3)}
+                        />
+                      </Pressable>
+                    </React.Fragment>
+                  ))}
+                </GlassSurface>
+              </View>
+            )}
+
+            {/* 2. Matching Projects Section */}
+            {matchingProjects.length > 0 && (
+              <View style={styles.resultSection}>
+                <Text style={styles.sectionHeaderLabel}>
+                  {t("tabs.projects").toUpperCase()} ({matchingProjects.length})
+                </Text>
+                <GlassSurface
+                  style={[styles.groupedCard, { borderColor: cardBorder }]}
+                  glassEffectStyle="regular"
+                  tintColor={glassTint}
+                  fallbackBackgroundColor={glassFallback}
+                >
+                  {matchingProjects.map((project, index) => (
+                    <React.Fragment key={project.id}>
+                      {index > 0 && (
+                        <View
+                          style={[
+                            styles.cardDivider,
+                            { backgroundColor: hairline },
+                          ]}
+                        />
+                      )}
+                      <Pressable
+                        onPress={() => {
+                          triggerSelectionHaptic();
+                          router.push(`/explore/${project.id}`);
+                        }}
+                        style={({ pressed }) => [
+                          styles.noteRow,
+                          pressed && styles.noteRowPressed,
+                        ]}
+                      >
+                        <View
+                          style={[
+                            styles.projectIconBadge,
+                            {
+                              backgroundColor: withAlpha(
+                                project.color,
+                                isDark ? 0.22 : 0.15,
+                              ),
+                            },
+                          ]}
+                        >
+                          {project.emoji ? (
+                            <Text style={{ fontSize: 16 }}>{project.emoji}</Text>
+                          ) : (
+                            <MaterialIcons
+                              name="folder"
+                              size={18}
+                              color={project.color}
+                            />
+                          )}
+                        </View>
+                        <View style={styles.noteTextStack}>
+                          <Text
+                            style={[
+                              styles.noteTitle,
+                              { color: Colors[theme].text },
+                            ]}
+                            numberOfLines={1}
+                          >
+                            {project.name}
+                          </Text>
+                          {project.description ? (
+                            <Text
+                              style={[
+                                styles.noteSnippet,
+                                { color: withAlpha(Colors[theme].text, 0.55) },
+                              ]}
+                              numberOfLines={1}
+                            >
+                              {project.description}
+                            </Text>
+                          ) : null}
+                        </View>
+                        <MaterialIcons
+                          name="chevron-right"
+                          size={18}
+                          color={withAlpha(Colors[theme].text, 0.3)}
+                        />
+                      </Pressable>
+                    </React.Fragment>
+                  ))}
+                </GlassSurface>
+              </View>
+            )}
+
+            {/* 3. Matching Tasks Section */}
+            {matchingTasks.length > 0 && (
+              <View style={styles.resultSection}>
+                <Text style={styles.sectionHeaderLabel}>
+                  {t("tabs.tasks").toUpperCase()} ({matchingTasks.length})
+                </Text>
+                <TaskSwipeDraggableList
+                  renderMode="static"
+                  animateDataLayoutChanges={false}
+                  theme={theme}
+                  isDark={theme === "dark"}
+                  tasks={matchingTasks}
+                  keyForTask={keyForTask}
+                  projectsById={projectsById}
+                  rowStyles={styles}
+                  itemSpacing={SEARCH_TASK_ITEM_SPACING}
+                  contentContainerStyle={styles.listContent}
+                  containerStyle={{ backgroundColor: "transparent" }}
+                  empty={null}
+                  enabledTags={enabledTags}
+                  showTaskIcons={showTagIcons}
+                  showCompactSubtasks={withSubtasksEnabled}
+                  onPressTask={onPressTask}
+                  toggleComplete={toggleComplete}
+                  toggleSubtask={toggleSubtask}
+                  deleteTask={deleteTask}
+                  onReorder={handleReorder}
+                  sortByOrderRank={false}
+                />
+              </View>
+            )}
+          </View>
+        )}
       </ScrollView>
     </View>
   );
@@ -242,6 +493,79 @@ const createStyles = (theme: keyof typeof Colors) => {
       paddingHorizontal: 16,
       paddingTop: 8,
       paddingBottom: 184,
+    },
+    resultsStack: {
+      gap: 20,
+    },
+    resultSection: {
+      gap: 8,
+    },
+    sectionHeaderLabel: {
+      fontSize: 12,
+      lineHeight: 16,
+      fontWeight: "700",
+      letterSpacing: 0.8,
+      textTransform: "uppercase",
+      color: text,
+      opacity: 0.48,
+      paddingLeft: 4,
+    },
+    groupedCard: {
+      borderRadius: 18,
+      borderWidth: StyleSheet.hairlineWidth,
+      overflow: "hidden",
+    },
+    cardDivider: {
+      height: StyleSheet.hairlineWidth,
+      marginLeft: 52,
+    },
+    noteRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+      gap: 12,
+    },
+    noteRowPressed: {
+      backgroundColor: isDark
+        ? "rgba(255,255,255,0.06)"
+        : "rgba(0,0,0,0.04)",
+    },
+    noteIconBadge: {
+      width: 32,
+      height: 32,
+      borderRadius: 9,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: isDark
+        ? "rgba(255, 149, 0, 0.16)"
+        : "rgba(255, 149, 0, 0.12)",
+    },
+    projectIconBadge: {
+      width: 32,
+      height: 32,
+      borderRadius: 9,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    noteTextStack: {
+      flex: 1,
+      gap: 2,
+    },
+    noteTitleRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+    },
+    noteTitle: {
+      fontSize: 15,
+      fontWeight: "600",
+      letterSpacing: -0.2,
+      flex: 1,
+    },
+    noteSnippet: {
+      fontSize: 13,
+      fontWeight: "400",
     },
     listContent: {
       paddingBottom: 0,
@@ -401,13 +725,11 @@ const createStyles = (theme: keyof typeof Colors) => {
       width: "100%",
       borderRadius: 20,
       paddingHorizontal: 20,
-      paddingVertical: 24,
+      paddingVertical: 28,
       alignItems: "center",
       justifyContent: "center",
       gap: 10,
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: withAlpha(text, isDark ? 0.2 : 0.12),
-      backgroundColor: withAlpha(text, isDark ? 0.07 : 0.04),
     },
     emptyIconWrap: {
       width: 56,
@@ -418,10 +740,11 @@ const createStyles = (theme: keyof typeof Colors) => {
       backgroundColor: withAlpha(text, isDark ? 0.12 : 0.08),
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: withAlpha(text, isDark ? 0.22 : 0.12),
+      marginBottom: 2,
     },
     emptyTitle: {
-      fontSize: 16,
-      lineHeight: 20,
+      fontSize: 17,
+      lineHeight: 22,
       fontWeight: "700",
       textAlign: "center",
       color: text,
@@ -429,7 +752,7 @@ const createStyles = (theme: keyof typeof Colors) => {
     emptyText: {
       fontSize: 14,
       lineHeight: 18,
-      fontWeight: "600",
+      fontWeight: "500",
       color: withAlpha(text, isDark ? 0.58 : 0.52),
       textAlign: "center",
     },

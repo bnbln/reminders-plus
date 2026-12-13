@@ -4,6 +4,7 @@ export const EN_TRANSLATIONS: TranslationDict = {
     'tabs.tasks': 'Tasks',
     'tabs.search': 'Search',
     'tabs.projects': 'Projects',
+    'tabs.notes': 'Notes',
     'tabs.test': 'Test',
 
     'common.task': 'Task',
@@ -298,6 +299,9 @@ export const EN_TRANSLATIONS: TranslationDict = {
     'common.time': 'Time',
     'common.unknownError': 'Unknown error',
 
+    'calendarPicker.title': 'Select date',
+    'calendarPicker.done': 'Done',
+
     'profile.title': 'Profile',
     'profile.subtitle': 'Account data is currently local. You can check your Reminders+ purchase status here.',
     'profile.field.name': 'Name',
@@ -533,6 +537,18 @@ export const EN_TRANSLATIONS: TranslationDict = {
     'assist.empty.title': 'Welcome to Assist',
     'assist.empty.subtitle': 'Examples: Find all routines with location. Create a task tomorrow at 14:00 in project Work. Move shopping to Personal.',
     'assist.input.placeholder': 'e.g. Create a task today at 18:00 with location supermarket',
+
+    'notes.title': 'Notes',
+    'notes.searchPlaceholder': 'Search notes',
+    'notes.pinned': 'Pinned',
+    'notes.all': 'All Notes',
+    'notes.newNote': 'New Note',
+    'notes.emptyTitle': 'No Notes',
+    'notes.emptySubtitle': 'Tap the pencil icon to write a note.',
+    'notes.placeholder.title': 'Title',
+    'notes.placeholder.body': 'Write a note...',
+    'notes.deleteConfirmTitle': 'Delete Note?',
+    'notes.deleteConfirmBody': 'This note will be deleted.',
 };
 
 export default EN_TRANSLATIONS;

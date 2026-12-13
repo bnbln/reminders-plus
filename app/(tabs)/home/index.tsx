@@ -23,11 +23,6 @@ import {
   View,
 } from "react-native";
 
-import {
-  DatePicker as ExpoSwiftUIDatePicker,
-  Host as ExpoSwiftUIHost,
-} from "@expo/ui/swift-ui";
-import { datePickerStyle as expoSwiftDatePickerStyleModifier } from "@expo/ui/swift-ui/modifiers";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { LinearGradient } from "expo-linear-gradient";
@@ -91,7 +86,7 @@ const DATE_RAIL_PAST_DAYS = 119;
 const DATE_RAIL_FUTURE_DAYS = 365;
 const DATE_RAIL_MIN_ITEM_WIDTH = 40;
 const DATE_RAIL_ITEM_GAP = 6;
-const DATE_RAIL_FADE_WIDTH = 96;
+const DATE_RAIL_FADE_WIDTH = 52;
 const STREAK_PROGRESS_DAYS = 7;
 const HOME_TASK_ITEM_SPACING = 8;
 const HOME_METRICS_BOTTOM_GAP = 16;
@@ -106,7 +101,8 @@ const DATE_TRANSITION_DURATION = 250;
 const DATE_RAIL_TITLE_TRANSITION_DURATION = 300;
 const DATE_RAIL_TITLE_SCRUB_DURATION = 190;
 const DATE_RAIL_TITLE_TRANSITION_DISTANCE = 10;
-const DRAG_RAIL_HOVER_INTENT_MS = 80;
+const DRAG_RAIL_HOVER_INTENT_MS = 110;
+const DRAG_RAIL_DROP_VERTICAL_SLOP = 18;
 const HOME_TASK_INITIAL_REVEAL_DURATION_MS = 340;
 const IOS_LIGHT_BASE_BACKGROUND = "#F2F2F7"; // systemGroupedBackground
 const IOS_LIGHT_ELEVATED_SURFACE = "#FFFFFF"; // secondarySystemGroupedBackground
@@ -129,9 +125,6 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 // Month Year Picker styles
-const CALENDAR_POPOVER_WIDTH = 340;
-const CALENDAR_POPOVER_HEIGHT = 332;
-
 async function readOnboardingSeen(key: string): Promise<boolean> {
   try {
     if (Platform.OS === "web") {
@@ -470,7 +463,6 @@ const createStyles = (
   const WEIGHT_HEADING = "700" as const;
   const WEIGHT_BODY = "600" as const;
   const WEIGHT_SUBTLE = "500" as const;
-  const RADIUS_CARD = 12;
   const RADIUS_TILE = 10;
   const RADIUS_CHIP = 6;
   const RADIUS_PILL = 999;
@@ -651,6 +643,9 @@ const createStyles = (
     },
     dateRailListContainer: {
       position: "relative",
+      // Let the edge fade reach the screen boundary while the title and
+      // calendar controls keep the page's regular horizontal inset.
+      marginHorizontal: -GRID_HORIZONTAL_PADDING,
     },
     dateRailCenterIndicator: {
       width: dateRailItemWidth,
@@ -763,59 +758,48 @@ const createStyles = (
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: heroCardBorder,
     },
-    calendarPopover: {
-      width: CALENDAR_POPOVER_WIDTH,
-      height: CALENDAR_POPOVER_HEIGHT,
-      borderRadius: RADIUS_CARD,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: heroCardBorder,
-      overflow: "hidden",
-      shadowColor: "#000000",
-      shadowOpacity: isDark ? 0.4 : 0.18,
-      shadowRadius: 28,
-      shadowOffset: { width: 0, height: 14 },
-    },
-    calendarQuickActionsRow: {
-      flexDirection: "row",
-      gap: 8,
-      paddingHorizontal: 12,
-      paddingTop: 10,
-      paddingBottom: 6,
-    },
-    calendarQuickActionButton: {
+    calendarSheet: {
       flex: 1,
-      borderRadius: 12,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: heroCardBorder,
-      backgroundColor: isDark
-        ? "rgba(255,255,255,0.08)"
-        : "rgba(255,255,255,0.9)",
-      paddingVertical: 9,
+      backgroundColor: isDark ? "#1C1C1E" : "#F2F2F7",
+    },
+    calendarSheetHeader: {
+      height: 52,
+      flexDirection: "row",
       alignItems: "center",
+      justifyContent: "space-between",
+      paddingHorizontal: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: heroCardBorder,
+    },
+    calendarSheetAction: {
+      minWidth: 72,
+      minHeight: 44,
       justifyContent: "center",
     },
-    calendarQuickActionButtonText: {
-      fontSize: 13,
-      lineHeight: 16,
-      fontWeight: WEIGHT_HEADING,
+    calendarSheetActionTrailing: {
+      alignItems: "flex-end",
+    },
+    calendarSheetActionText: {
+      color: CALENDAR_ACCENT,
+      fontSize: 17,
+      lineHeight: 22,
+      fontWeight: WEIGHT_BODY,
+    },
+    calendarSheetTitle: {
+      flex: 1,
       color: text,
-      opacity: ALPHA_2,
+      fontSize: 17,
+      lineHeight: 22,
+      fontWeight: WEIGHT_HEADING,
+      textAlign: "center",
     },
     calendarPickerBody: {
-      flex: 1,
-      alignItems: "stretch",
-      justifyContent: "center",
-      paddingHorizontal: 12,
-      paddingBottom: 12,
+      paddingTop: 14,
+      paddingHorizontal: 16,
     },
     calendarPickerNative: {
-      flex: 1,
-      minHeight: 190,
-    },
-    calendarPickerSwiftHost: {
-      flex: 1,
-      minHeight: 190,
-      justifyContent: "center",
+      height: 350,
+      width: "100%",
     },
     dateRailTitle: {
       fontSize: 18,
@@ -844,6 +828,13 @@ const createStyles = (
       borderRadius: 12,
       backgroundColor: "transparent",
     },
+    dateRailDayInactive: {
+      // Mirror the centered selection with a quiet accent-tinted tile.
+      // This establishes the wheel's selection hierarchy at a glance.
+      backgroundColor: withAlpha(CALENDAR_ACCENT, 0.07),
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: withAlpha(CALENDAR_ACCENT, 0.15),
+    },
     dateRailDayDropCandidate: {
       borderWidth: 1.5,
       borderColor: withAlpha(CALENDAR_ACCENT, 0.92),
@@ -853,6 +844,12 @@ const createStyles = (
       borderWidth: 2,
       borderColor: CALENDAR_ACCENT,
       backgroundColor: withAlpha(CALENDAR_ACCENT, isDark ? 0.16 : 0.12),
+      shadowColor: CALENDAR_ACCENT,
+      shadowOpacity: isDark ? 0.32 : 0.2,
+      shadowRadius: 7,
+      shadowOffset: { width: 0, height: 3 },
+      elevation: 3,
+      transform: [{ scale: 1.06 }],
     },
     dateRailDaySelected: {
       backgroundColor: CALENDAR_ACCENT,
@@ -1245,37 +1242,6 @@ const createStyles = (
       height: 70,
       opacity: 0,
     },
-    calendarPickerContainer: {
-      position: "absolute",
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      alignItems: "center",
-      justifyContent: "center",
-      zIndex: 1000,
-    },
-    calendarPickerOverlay: {
-      ...StyleSheet.absoluteFillObject,
-      backgroundColor: "rgba(0,0,0,0.4)",
-    },
-    calendarPickerContent: {
-      width: CALENDAR_POPOVER_WIDTH,
-      height: CALENDAR_POPOVER_HEIGHT,
-      borderRadius: RADIUS_CARD,
-      overflow: "hidden",
-    },
-    calendarPickerButton: {
-      paddingHorizontal: 12,
-      paddingVertical: 8,
-      borderRadius: RADIUS_PILL,
-      backgroundColor: withAlpha(text, 0.1),
-    },
-    calendarPickerButtonText: {
-      fontSize: 14,
-      fontWeight: WEIGHT_BODY,
-      color: text,
-    },
   });
 };
 
@@ -1298,11 +1264,10 @@ export default function HomeScreen() {
   const isScreenFocusedRef = React.useRef(false);
 
   const [isCalendarPickerOpen, setIsCalendarPickerOpen] = React.useState(false);
+  const [calendarPickerDate, setCalendarPickerDate] = React.useState(
+    () => new Date(),
+  );
   const [metricsAnimationCycle, setMetricsAnimationCycle] = React.useState(0);
-  const isExpoUISwiftPickerAvailable =
-    Platform.OS === "ios" &&
-    !!(NativeModules as Record<string, unknown> | undefined)?.ExpoUI;
-
   const showFloatingAddButton = Platform.OS === "ios" && !isIOS26OrNewer();
   const params = useLocalSearchParams<{
     sections?: string;
@@ -1673,6 +1638,7 @@ export default function HomeScreen() {
   const todaySurfaceBoundsRef = React.useRef<DragBounds | null>(null);
   const isHoveringUpcomingDropZone = false;
   const isHoveringTodayDropZone = false;
+
   const completionPercentage = React.useMemo(() => {
     let todayTotal = 0;
     let todayCompleted = 0;
@@ -3086,8 +3052,9 @@ export default function HomeScreen() {
       const isInsideDayRail =
         point.x >= bounds.x &&
         point.x <= bounds.x + bounds.width &&
-        point.y >= bounds.y &&
-        point.y <= bounds.y + bounds.height;
+        point.y >= bounds.y - DRAG_RAIL_DROP_VERTICAL_SLOP &&
+        point.y <=
+          bounds.y + bounds.height + DRAG_RAIL_DROP_VERTICAL_SLOP;
       if (!isInsideDayRail) {
         dragLastRailDateStartRef.current = null;
         clearDateRailHover();
@@ -3109,10 +3076,6 @@ export default function HomeScreen() {
         return;
       }
 
-      const previousDateStart = dragLastRailDateStartRef.current;
-      if (previousDateStart !== targetDateStart) {
-        triggerSelectionHaptic();
-      }
       dragLastRailDateStartRef.current = targetDateStart;
       setDragDetectedDateStart((current) =>
         current === targetDateStart ? current : targetDateStart,
@@ -3130,7 +3093,9 @@ export default function HomeScreen() {
             enteredAt: now,
           };
         }
+        const didChangeTarget = dragHoverDateStartRef.current !== targetDateStart;
         dragHoverDateStartRef.current = targetDateStart;
+        if (didChangeTarget) triggerSelectionHaptic();
         setDragHoveredDateStart((current) =>
           current === targetDateStart ? current : targetDateStart,
         );
@@ -3151,7 +3116,9 @@ export default function HomeScreen() {
 
       if (now - currentIntent.enteredAt < DRAG_RAIL_HOVER_INTENT_MS) return;
 
+      const didChangeTarget = dragHoverDateStartRef.current !== targetDateStart;
       dragHoverDateStartRef.current = targetDateStart;
+      if (didChangeTarget) triggerSelectionHaptic();
       setDragHoveredDateStart((current) =>
         current === targetDateStart ? current : targetDateStart,
       );
@@ -4227,7 +4194,10 @@ export default function HomeScreen() {
                     hitSlop={16}
                     style={StyleSheet.absoluteFillObject}
                     onPress={() => {
-                      setIsCalendarPickerOpen((prev) => !prev);
+                      setCalendarPickerDate(
+                        new Date(selectedDateStartRef.current),
+                      );
+                      setIsCalendarPickerOpen(true);
                     }}
                   >
                     <View
@@ -4249,100 +4219,61 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* Calendar picker rendered as top-level Modal to avoid clipping */}
+          {/* Keep the presentation and calendar itself native on iPhone. */}
           <Modal
             visible={isCalendarPickerOpen}
-            transparent
-            animationType="fade"
+            animationType="slide"
+            presentationStyle={Platform.OS === "ios" ? "pageSheet" : "fullScreen"}
+            allowSwipeDismissal
             onRequestClose={() => setIsCalendarPickerOpen(false)}
           >
-            {/* Backdrop */}
-            <Pressable
-              style={[
-                StyleSheet.absoluteFillObject,
-                { backgroundColor: "transparent" },
-              ]}
-              onPress={() => setIsCalendarPickerOpen(false)}
-            />
-            {/* Popover card */}
-            <View
-              pointerEvents="box-none"
-              style={{
-                position: "absolute",
-                top: 96,
-                left: 0,
-                right: 0,
-                alignItems: "center",
-              }}
-            >
-              <GlassSurface
-                tintColor={glassSurfacePalette.popoverTint}
-                fallbackBackgroundColor={glassSurfacePalette.popoverFallback}
-                style={styles.calendarPopover}
-                isInteractive={true}
-              >
-                <View style={styles.calendarQuickActionsRow}>
-                  <Pressable
-                    style={styles.calendarQuickActionButton}
-                    onPress={() => {
-                      handleJumpToToday("picker");
-                      setIsCalendarPickerOpen(false);
-                    }}
-                  >
-                    <Text style={styles.calendarQuickActionButtonText}>
-                      {t("common.today")}
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.calendarQuickActionButton}
-                    onPress={() => {
-                      const tomorrowDateStart = addDays(getStartOfToday(), 1);
-                      scrollDateRailToDateStart(tomorrowDateStart, true, true);
-                      handleSelectDate(tomorrowDateStart, "picker");
-                      setIsCalendarPickerOpen(false);
-                    }}
-                  >
-                    <Text style={styles.calendarQuickActionButtonText}>
-                      {t("taskDetail.relative.tomorrow")}
-                    </Text>
-                  </Pressable>
-                </View>
-
-                <View style={styles.calendarPickerBody}>
-                  {isExpoUISwiftPickerAvailable ? (
-                    <ExpoSwiftUIHost
-                      matchContents
-                      style={styles.calendarPickerSwiftHost}
-                    >
-                      <ExpoSwiftUIDatePicker
-                        selection={new Date(selectedDateStart)}
-                        displayedComponents={["date"]}
-                        modifiers={[expoSwiftDatePickerStyleModifier("wheel")]}
-                        onDateChange={(date: Date) => {
-                          const nextDateStart = getStartOfDay(date.getTime());
-                          scrollDateRailToDateStart(nextDateStart, true, true);
-                          handleSelectDate(nextDateStart, "picker");
-                        }}
-                      />
-                    </ExpoSwiftUIHost>
-                  ) : (
-                    <DateTimePicker
-                      value={new Date(selectedDateStart)}
-                      mode="date"
-                      display="spinner"
-                      onChange={(_: any, date?: Date) => {
-                        if (!date) return;
-                        const nextDateStart = getStartOfDay(date.getTime());
-                        scrollDateRailToDateStart(nextDateStart, true, true);
-                        handleSelectDate(nextDateStart, "picker");
-                      }}
-                      style={styles.calendarPickerNative}
-                      textColor={isDark ? "#ffffff" : "#000000"}
-                      themeVariant={isDark ? "dark" : "light"}
-                    />
-                  )}
-                </View>
-              </GlassSurface>
+            <View style={styles.calendarSheet}>
+              <View style={styles.calendarSheetHeader}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("common.cancel")}
+                  style={styles.calendarSheetAction}
+                  onPress={() => setIsCalendarPickerOpen(false)}
+                >
+                  <Text style={styles.calendarSheetActionText}>
+                    {t("common.cancel")}
+                  </Text>
+                </Pressable>
+                <Text style={styles.calendarSheetTitle} numberOfLines={1}>
+                  {t("calendarPicker.title")}
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("common.close")}
+                  style={[
+                    styles.calendarSheetAction,
+                    styles.calendarSheetActionTrailing,
+                  ]}
+                  onPress={() => {
+                    const nextDateStart = getStartOfDay(calendarPickerDate.getTime());
+                    scrollDateRailToDateStart(nextDateStart, true, true);
+                    handleSelectDate(nextDateStart, "picker");
+                    setIsCalendarPickerOpen(false);
+                  }}
+                >
+                  <Text style={styles.calendarSheetActionText}>
+                    {t("calendarPicker.done")}
+                  </Text>
+                </Pressable>
+              </View>
+              <View style={styles.calendarPickerBody}>
+                <DateTimePicker
+                  value={calendarPickerDate}
+                  mode="date"
+                  display={Platform.OS === "ios" ? "inline" : "default"}
+                  onChange={(_: any, date?: Date) => {
+                    if (date) setCalendarPickerDate(date);
+                  }}
+                  style={styles.calendarPickerNative}
+                  textColor={isDark ? "#ffffff" : "#000000"}
+                  themeVariant={isDark ? "dark" : "light"}
+                />
+              </View>
             </View>
           </Modal>
 
@@ -4409,6 +4340,7 @@ export default function HomeScreen() {
                     }}
                     style={({ pressed }) => [
                       styles.dateRailDay,
+                      styles.dateRailDayInactive,
                       isDragCandidate ? styles.dateRailDayDropCandidate : null,
                       isDropHover ? styles.dateRailDayDropReady : null,
                       { opacity: pressed ? 0.8 : 1 },
@@ -4524,6 +4456,7 @@ export default function HomeScreen() {
       </View>
     );
   }, [
+    calendarPickerDate,
     closeAnyOpen,
     dateRailDays,
     dateRailSidePadding,
@@ -4547,14 +4480,12 @@ export default function HomeScreen() {
     glassSurfacePalette,
     handleJumpToToday,
     handleSelectDate,
-    isExpoUISwiftPickerAvailable,
     scrollDateRailToDateStart,
     isCalendarPickerOpen,
     isDark,
     measureDateRailBounds,
     measureDateRailListBounds,
     screenBackground,
-    selectedDateStart,
     scheduleDateRailSyncToSelectedDate,
     styles,
     theme,

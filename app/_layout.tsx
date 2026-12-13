@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/streak-accent-background";
 import { Colors, Typography } from "@/constants/theme";
 import { HomeFiltersProvider } from "@/context/home-filters-store";
+import { NotesProvider } from "@/context/notes-store";
 import { PremiumProvider } from "@/context/premium-store";
 import { TaskCreateProvider } from "@/context/task-create-context";
 import { TasksProvider } from "@/context/tasks-store";
@@ -95,8 +96,9 @@ export default function RootLayout() {
     >
       <PremiumProvider>
         <TasksProvider>
-          <TaskCreateProvider>
-            <HomeFiltersProvider>
+          <NotesProvider>
+            <TaskCreateProvider>
+              <HomeFiltersProvider>
               <ThemeProvider value={navigationTheme}>
                 <View
                   style={{ flex: 1, backgroundColor: Colors[theme].background }}
@@ -197,6 +199,15 @@ export default function RootLayout() {
                     }}
                   />
                   <Stack.Screen
+                    name="notes/create"
+                    options={{
+                      presentation: "transparentModal",
+                      headerShown: false,
+                      contentStyle: { backgroundColor: "transparent" },
+                      animation: "none",
+                    }}
+                  />
+                  <Stack.Screen
                     name="plus"
                     options={{
                       presentation: "modal",
@@ -252,8 +263,9 @@ export default function RootLayout() {
                 </View>
                 <StatusBar style={theme === "dark" ? "light" : "dark"} />
               </ThemeProvider>
-            </HomeFiltersProvider>
-          </TaskCreateProvider>
+              </HomeFiltersProvider>
+            </TaskCreateProvider>
+          </NotesProvider>
         </TasksProvider>
       </PremiumProvider>
     </GestureHandlerRootView>
