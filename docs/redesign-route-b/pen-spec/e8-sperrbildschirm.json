@@ -1,0 +1,481 @@
+{
+ "penNodeId": "Zj5Am",
+ "type": "frame",
+ "name": "E8 Sperrbildschirm",
+ "width": 390,
+ "height": 844,
+ "fill": {
+  "type": "mesh_gradient",
+  "enabled": true,
+  "columns": 3,
+  "rows": 3,
+  "colors": [
+   "#2A1408",
+   "#120A06",
+   "#000000",
+   "#3D1A08",
+   "#1A0D06",
+   "#050505",
+   "#FF4F00",
+   "#7A2600",
+   "#140904"
+  ],
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    1,
+    0.5
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "alignItems": "center",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0",
+   "descendants": {
+    "OMQkx": {
+     "fill": "#FFFFFF",
+     "content": ""
+    },
+    "lZQVZ": {
+     "fill": "#FFFFFF"
+    },
+    "vJ4qm": {
+     "fill": "#FFFFFF"
+    },
+    "uMYKS": {
+     "fill": "#FFFFFF"
+    }
+   }
+  },
+  {
+   "type": "text",
+   "name": "Lock Date",
+   "fill": "#FFFFFFD9",
+   "fontSize": 20,
+   "fontWeight": "600",
+   "content": "Samstag, 13. Dezember"
+  },
+  {
+   "type": "text",
+   "name": "Lock Time",
+   "fill": "#FFFFFF",
+   "fontSize": 104,
+   "fontWeight": "700",
+   "letterSpacing": -3,
+   "lineHeight": 1,
+   "content": "19:58"
+  },
+  {
+   "type": "frame",
+   "name": "Lock Widgets",
+   "padding": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "gap": 12,
+   "c": [
+    {
+     "type": "frame",
+     "name": "Lock Rect Widget",
+     "width": 170,
+     "height": 72,
+     "cornerRadius": 20,
+     "padding": 12,
+     "gap": 8,
+     "layout": "vertical",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000033",
+       "offset": {
+        "x": 0,
+        "y": 6
+       },
+       "blur": 20
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF1F",
+       "refraction": 26,
+       "depth": 12,
+       "blur": 16
+      }
+     ],
+     "c": [
+      {
+       "type": "frame",
+       "name": "Rect Top",
+       "gap": 6,
+       "alignItems": "end",
+       "c": [
+        {
+         "type": "text",
+         "name": "Rect Num",
+         "fill": "#FFFFFF",
+         "fontSize": 22,
+         "fontWeight": "900",
+         "letterSpacing": -0.6,
+         "lineHeight": 1,
+         "content": "0/8"
+        },
+        {
+         "type": "text",
+         "name": "Rect Label",
+         "fill": "#FFFFFFB3",
+         "fontSize": 13,
+         "fontWeight": "600",
+         "content": "heute"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Cells",
+       "width": "fill_container",
+       "gap": 3,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 10,
+         "fill": "#FFFFFF40",
+         "cornerRadius": 2.8000000000000003
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Lock Round Widget",
+     "width": 72,
+     "height": 72,
+     "cornerRadius": 36,
+     "layout": "vertical",
+     "alignItems": "center",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000033",
+       "offset": {
+        "x": 0,
+        "y": 6
+       },
+       "blur": 20
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF1F",
+       "refraction": 26,
+       "depth": 12,
+       "blur": 16
+      }
+     ],
+     "c": [
+      {
+       "type": "text",
+       "name": "Round Num",
+       "fill": "#FFFFFF",
+       "fontSize": 24,
+       "fontWeight": "900",
+       "letterSpacing": -0.8,
+       "lineHeight": 1,
+       "content": "12"
+      },
+      {
+       "type": "text",
+       "name": "Round Label",
+       "fill": "#FFFFFFB3",
+       "fontSize": 11,
+       "fontWeight": "600",
+       "content": "Tage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "name": "Push",
+   "width": 10,
+   "height": "fill_container"
+  },
+  {
+   "type": "frame",
+   "name": "Notification",
+   "width": 358,
+   "cornerRadius": 26,
+   "padding": 14,
+   "gap": 12,
+   "effect": [
+    {
+     "type": "shadow",
+     "shadowType": "outer",
+     "color": "#00000033",
+     "offset": {
+      "x": 0,
+      "y": 6
+     },
+     "blur": 20
+    },
+    {
+     "type": "glass",
+     "tint": "#FFFFFF2E",
+     "refraction": 26,
+     "depth": 12,
+     "blur": 16
+    }
+   ],
+   "c": [
+    {
+     "type": "ref",
+     "name": "Notif Icon",
+     "width": 38,
+     "height": 38,
+     "cornerRadius": 9,
+     "ref": "etPjz",
+     "descendants": {
+      "YbfZm": {
+       "width": 18,
+       "height": 18,
+       "strokeWidth": 5
+      }
+     }
+    },
+    {
+     "type": "frame",
+     "name": "Notif Text",
+     "width": "fill_container",
+     "gap": 2,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Notif Head",
+       "width": "fill_container",
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "text",
+         "name": "Notif Title",
+         "fill": "#FFFFFF",
+         "fontSize": 15,
+         "fontWeight": "700",
+         "content": "Streak sichern"
+        },
+        {
+         "type": "text",
+         "name": "Notif Time",
+         "fill": "#FFFFFF99",
+         "fontSize": 13,
+         "fontWeight": "normal",
+         "content": "jetzt"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Notif Body",
+       "width": "fill_container",
+       "fill": "#FFFFFFE6",
+       "fontSize": 15,
+       "fontWeight": "normal",
+       "lineHeight": 1.35,
+       "content": "Heute ist noch nichts erledigt. Eine Aufgabe reicht, um deine 12 Tage zu halten.",
+       "textGrowth": "fixed-width"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "name": "Lock Bottom",
+   "width": "fill_container",
+   "padding": [
+    24,
+    48,
+    34,
+    48
+   ],
+   "justifyContent": "space_between",
+   "c": [
+    {
+     "type": "frame",
+     "name": "flashlight Button",
+     "width": 50,
+     "height": 50,
+     "cornerRadius": 25,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000033",
+       "offset": {
+        "x": 0,
+        "y": 6
+       },
+       "blur": 20
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF1F",
+       "refraction": 26,
+       "depth": 12,
+       "blur": 16
+      }
+     ],
+     "c": [
+      {
+       "type": "icon",
+       "name": "flashlight Icon",
+       "width": 20,
+       "height": 20,
+       "fill": "#FFFFFF",
+       "icon": "flashlight"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "camera Button",
+     "width": 50,
+     "height": 50,
+     "cornerRadius": 25,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000033",
+       "offset": {
+        "x": 0,
+        "y": 6
+       },
+       "blur": 20
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF1F",
+       "refraction": 26,
+       "depth": 12,
+       "blur": 16
+      }
+     ],
+     "c": [
+      {
+       "type": "icon",
+       "name": "camera Icon",
+       "width": 20,
+       "height": 20,
+       "fill": "#FFFFFF",
+       "icon": "camera"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

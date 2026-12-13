@@ -11,6 +11,7 @@ export const APPEARANCE_MODES: readonly AppearanceMode[] = [
 ] as const;
 
 export const ACCENT_COLORS = [
+  { id: "signal", value: "#FF4F00", label: "Signal" },
   { id: "blue", value: "#007AFF", label: "Blau" },
   { id: "red", value: "#F4512C", label: "Rot" },
   { id: "green", value: "#34C759", label: "Grün" },
@@ -58,7 +59,7 @@ const STORAGE_KEY = "reminds.settings.v1";
 
 const DEFAULT_SETTINGS: PersistedSettings = {
   appearanceMode: "adaptive",
-  accentColor: "blue",
+  accentColor: "signal",
   hapticsEnabled: true,
   reduceMotionEnabled: false,
   appBadgeMode: DEFAULT_APP_BADGE_MODE,

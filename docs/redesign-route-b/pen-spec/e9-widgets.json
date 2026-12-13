@@ -1,0 +1,1257 @@
+{
+ "penNodeId": "NJdcp",
+ "type": "frame",
+ "name": "E9 Widgets",
+ "width": 390,
+ "height": 844,
+ "fill": {
+  "type": "mesh_gradient",
+  "enabled": true,
+  "columns": 3,
+  "rows": 3,
+  "colors": [
+   "#E8E4DE",
+   "#D6D2CC",
+   "#C9C4BC",
+   "#DAD5CE",
+   "#ECE9E4",
+   "#CFC9C1",
+   "#BDB7AE",
+   "#D8D3CC",
+   "#E6E2DC"
+  ],
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    1,
+    0.5
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "cornerRadius": 48,
+ "padding": [
+  90,
+  24,
+  24,
+  24
+ ],
+ "gap": 22,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "frame",
+   "name": "Small Row",
+   "width": "fill_container",
+   "gap": 22,
+   "c": [
+    {
+     "type": "frame",
+     "name": "Widget Small Today",
+     "width": "fill_container",
+     "height": 160,
+     "fill": "#FFFFFF",
+     "cornerRadius": 26,
+     "padding": 16,
+     "layout": "vertical",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "text",
+       "name": "Small Label",
+       "fill": "$accent",
+       "fontSize": 12,
+       "fontWeight": "800",
+       "letterSpacing": 0.6,
+       "content": "HEUTE"
+      },
+      {
+       "type": "frame",
+       "name": "Small Num",
+       "gap": 2,
+       "alignItems": "end",
+       "c": [
+        {
+         "type": "text",
+         "name": "S Done",
+         "fill": "#000000",
+         "fontSize": 56,
+         "fontWeight": "900",
+         "letterSpacing": -3,
+         "lineHeight": 0.9,
+         "content": "5"
+        },
+        {
+         "type": "text",
+         "name": "S Total",
+         "fill": "#C7C7CC",
+         "fontSize": 24,
+         "fontWeight": "800",
+         "lineHeight": 1.4,
+         "content": "/8"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Cells",
+       "width": "fill_container",
+       "gap": 3,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "$accent",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "$accent",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "$accent",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "$accent",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "$accent",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "#0000000F",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "#0000000F",
+         "cornerRadius": 3.3600000000000003
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 12,
+         "fill": "#0000000F",
+         "cornerRadius": 3.3600000000000003
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Widget Small Streak",
+     "width": "fill_container",
+     "height": 160,
+     "fill": "#000000",
+     "cornerRadius": 26,
+     "padding": 16,
+     "layout": "vertical",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "text",
+       "name": "Streak Small Label",
+       "fill": "#FFFFFF80",
+       "fontSize": 12,
+       "fontWeight": "800",
+       "letterSpacing": 0.6,
+       "content": "IN FOLGE"
+      },
+      {
+       "type": "text",
+       "name": "Streak Small Num",
+       "fill": "$accent",
+       "fontSize": 64,
+       "fontWeight": "900",
+       "letterSpacing": -4,
+       "lineHeight": 0.9,
+       "content": "12"
+      },
+      {
+       "type": "frame",
+       "name": "Mini Grid",
+       "width": "fill_container",
+       "gap": 3,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Mini Row",
+         "width": "fill_container",
+         "gap": 3,
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "#FFFFFF14",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Mini Row",
+         "width": "fill_container",
+         "gap": 3,
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "$accent",
+           "cornerRadius": 2.5
+          },
+          {
+           "type": "rectangle",
+           "name": "Cell",
+           "width": "fill_container",
+           "height": 9,
+           "fill": "#FFFFFF26",
+           "cornerRadius": 2.5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "name": "Widget Medium",
+   "width": "fill_container",
+   "height": 170,
+   "fill": "#FFFFFF",
+   "cornerRadius": 26,
+   "padding": 16,
+   "gap": 16,
+   "c": [
+    {
+     "type": "frame",
+     "name": "Medium Left",
+     "width": 96,
+     "height": "fill_container",
+     "layout": "vertical",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "text",
+       "name": "M Label",
+       "fill": "$accent",
+       "fontSize": 12,
+       "fontWeight": "800",
+       "letterSpacing": 0.6,
+       "content": "HEUTE"
+      },
+      {
+       "type": "text",
+       "name": "M Num",
+       "fill": "#000000",
+       "fontSize": 36,
+       "fontWeight": "900",
+       "letterSpacing": -1.5,
+       "content": "5/8"
+      },
+      {
+       "type": "frame",
+       "name": "M Add",
+       "width": 36,
+       "height": 36,
+       "fill": "$accent",
+       "cornerRadius": 10,
+       "alignItems": "center",
+       "justifyContent": "center",
+       "c": [
+        {
+         "type": "path",
+         "name": "M Add Plus",
+         "width": 16,
+         "height": 16,
+         "stroke": "#FFFFFF",
+         "strokeWidth": 9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Medium List",
+     "width": "fill_container",
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "M Row Kfz-Versicherung kündigen",
+       "width": "fill_container",
+       "stroke": "#0000000F",
+       "strokeWidth": {
+        "bottom": 1
+       },
+       "padding": [
+        9,
+        0
+       ],
+       "gap": 10,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "ellipse",
+         "name": "M Ring",
+         "width": 18,
+         "height": 18,
+         "stroke": "$accent",
+         "strokeWidth": 2
+        },
+        {
+         "type": "frame",
+         "name": "M Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "M Title",
+           "fill": "#000000",
+           "fontSize": 14,
+           "fontWeight": "600",
+           "content": "Kfz kündigen"
+          },
+          {
+           "type": "text",
+           "name": "M Time",
+           "fill": "$accent",
+           "fontSize": 12,
+           "fontWeight": "normal",
+           "content": "gestern"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "M Row Pitch-Deck finalisieren",
+       "width": "fill_container",
+       "stroke": "#0000000F",
+       "strokeWidth": {
+        "bottom": 1
+       },
+       "padding": [
+        9,
+        0
+       ],
+       "gap": 10,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "ellipse",
+         "name": "M Ring",
+         "width": 18,
+         "height": 18,
+         "stroke": "#C7C7CC",
+         "strokeWidth": 2
+        },
+        {
+         "type": "frame",
+         "name": "M Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "M Title",
+           "fill": "#000000",
+           "fontSize": 14,
+           "fontWeight": "600",
+           "content": "Pitch-Deck"
+          },
+          {
+           "type": "text",
+           "name": "M Time",
+           "fill": "#8E8E93",
+           "fontSize": 12,
+           "fontWeight": "normal",
+           "content": "11:30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "M Row Laufen, 5 km",
+       "width": "fill_container",
+       "stroke": "#0000000F",
+       "strokeWidth": {
+        "bottom": 1
+       },
+       "padding": [
+        9,
+        0
+       ],
+       "gap": 10,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "ellipse",
+         "name": "M Ring",
+         "width": 18,
+         "height": 18,
+         "stroke": "#C7C7CC",
+         "strokeWidth": 2
+        },
+        {
+         "type": "frame",
+         "name": "M Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "M Title",
+           "fill": "#000000",
+           "fontSize": 14,
+           "fontWeight": "600",
+           "content": "Laufen, 5 km"
+          },
+          {
+           "type": "text",
+           "name": "M Time",
+           "fill": "#8E8E93",
+           "fontSize": 12,
+           "fontWeight": "normal",
+           "content": "18:00"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "name": "Widget Large Grid",
+   "width": "fill_container",
+   "fill": "#000000",
+   "cornerRadius": 26,
+   "padding": 16,
+   "gap": 10,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Large Top",
+     "width": "fill_container",
+     "alignItems": "end",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "text",
+       "name": "L Num",
+       "fill": "#FFFFFF",
+       "fontSize": 26,
+       "fontWeight": "900",
+       "letterSpacing": -0.8,
+       "content": "12 Tage"
+      },
+      {
+       "type": "text",
+       "name": "L Rec",
+       "fill": "#FFFFFF80",
+       "fontSize": 13,
+       "fontWeight": "600",
+       "content": "Rekord 21"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "L Grid",
+     "width": "fill_container",
+     "gap": 4,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "L Row",
+       "width": "fill_container",
+       "gap": 4,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "L Row",
+       "width": "fill_container",
+       "gap": 4,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "L Row",
+       "width": "fill_container",
+       "gap": 4,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "L Row",
+       "width": "fill_container",
+       "gap": 4,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "L Row",
+       "width": "fill_container",
+       "gap": 4,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0040",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FFFFFF14",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00C0",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F0080",
+         "cornerRadius": 4
+        },
+        {
+         "type": "rectangle",
+         "name": "Cell",
+         "width": "fill_container",
+         "height": 19,
+         "fill": "#FF4F00",
+         "cornerRadius": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "L Foot",
+     "width": "fill_container",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "text",
+       "name": "L Foot Left",
+       "fill": "#FFFFFF66",
+       "fontSize": 12,
+       "fontWeight": "600",
+       "content": "Okt"
+      },
+      {
+       "type": "text",
+       "name": "L Foot Right",
+       "fill": "#FFFFFF66",
+       "fontSize": 12,
+       "fontWeight": "600",
+       "content": "Heute"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

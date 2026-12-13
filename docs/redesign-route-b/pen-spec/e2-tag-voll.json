@@ -1,0 +1,564 @@
+{
+ "penNodeId": "FssHH",
+ "type": "frame",
+ "name": "E2 Tag voll",
+ "width": 390,
+ "height": 844,
+ "fill": "$sys-bg",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0"
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    20
+   ],
+   "gap": 22,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "width": "fill_container",
+     "gap": 10,
+     "justifyContent": "end",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Search Button",
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "search"
+        }
+       }
+      },
+      {
+       "type": "ref",
+       "name": "More Button",
+       "ref": "pVSun"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Hero",
+     "width": "fill_container",
+     "gap": 14,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "Title",
+       "fill": "#000000",
+       "fontSize": 34,
+       "fontWeight": "800",
+       "letterSpacing": -0.8,
+       "content": "Tag voll."
+      },
+      {
+       "type": "text",
+       "name": "Date Line",
+       "fill": "$label2",
+       "fontSize": 15,
+       "fontWeight": "600",
+       "content": "Samstag, 13. Dezember"
+      },
+      {
+       "type": "frame",
+       "name": "Count Row",
+       "width": "fill_container",
+       "alignItems": "end",
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Count Group",
+         "gap": 6,
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Done Count",
+           "fill": "$accent",
+           "fontSize": 96,
+           "fontWeight": "900",
+           "letterSpacing": -5,
+           "lineHeight": 0.9,
+           "content": "8"
+          },
+          {
+           "type": "text",
+           "name": "Total Count",
+           "fill": "#C7C7CC",
+           "fontSize": 40,
+           "fontWeight": "800",
+           "letterSpacing": -1.5,
+           "lineHeight": 1.5,
+           "content": "/8"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Streak",
+         "padding": [
+          0,
+          0,
+          10,
+          0
+         ],
+         "layout": "vertical",
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Streak Value",
+           "fill": "#000000",
+           "fontSize": 28,
+           "fontWeight": "900",
+           "letterSpacing": -1,
+           "content": "13"
+          },
+          {
+           "type": "text",
+           "name": "Streak Label",
+           "fill": "$label2",
+           "fontSize": 13,
+           "fontWeight": "600",
+           "content": "Tage in Folge"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Progress Segments",
+       "width": "fill_container",
+       "height": 20,
+       "gap": 5,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Segment 1",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 2",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 3",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 4",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 5",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 6",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 7",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 8",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Today",
+     "width": "fill_container",
+     "gap": 8,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Today Head",
+       "width": "fill_container",
+       "padding": [
+        0,
+        4
+       ],
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "text",
+         "name": "Today Label",
+         "fill": "#000000",
+         "fontSize": 20,
+         "fontWeight": "800",
+         "letterSpacing": -0.4,
+         "content": "Erledigt"
+        },
+        {
+         "type": "text",
+         "name": "Today Count",
+         "fill": "$label2",
+         "fontSize": 15,
+         "fontWeight": "600",
+         "lineHeight": 1.6,
+         "content": "8"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Today Card",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 26,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "ref",
+         "name": "Row Pitch-Deck finalisieren",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "type": "frame",
+           "id": "Y2HaPM",
+           "name": "Done",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "cornerRadius": 12,
+           "justifyContent": "center",
+           "alignItems": "center",
+           "children": [
+            {
+             "type": "icon",
+             "id": "nUwLI",
+             "name": "Done Icon",
+             "width": 14,
+             "height": 14,
+             "library": "lucide",
+             "icon": "check",
+             "weight": 700,
+             "fill": "#FFFFFF"
+            }
+           ]
+          },
+          "bZ36p": {
+           "content": "Pitch-Deck finalisieren",
+           "fill": "#AEAEB2"
+          },
+          "JtbV1": {
+           "content": "Erledigt um 11:24"
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "ref",
+         "name": "Row Laufen, 5 km",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "type": "frame",
+           "id": "YAn2X",
+           "name": "Done",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "cornerRadius": 12,
+           "justifyContent": "center",
+           "alignItems": "center",
+           "children": [
+            {
+             "type": "icon",
+             "id": "xvLwL",
+             "name": "Done Icon",
+             "width": 14,
+             "height": 14,
+             "library": "lucide",
+             "icon": "check",
+             "weight": 700,
+             "fill": "#FFFFFF"
+            }
+           ]
+          },
+          "bZ36p": {
+           "content": "Laufen, 5 km",
+           "fill": "#AEAEB2"
+          },
+          "JtbV1": {
+           "content": "Erledigt um 18:40"
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "ref",
+         "name": "Row Mama zurückrufen",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "type": "frame",
+           "id": "XrFtJ",
+           "name": "Done",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "cornerRadius": 12,
+           "justifyContent": "center",
+           "alignItems": "center",
+           "children": [
+            {
+             "type": "icon",
+             "id": "Hrvse",
+             "name": "Done Icon",
+             "width": 14,
+             "height": 14,
+             "library": "lucide",
+             "icon": "check",
+             "weight": 700,
+             "fill": "#FFFFFF"
+            }
+           ]
+          },
+          "bZ36p": {
+           "content": "Mama zurückrufen",
+           "fill": "#AEAEB2"
+          },
+          "JtbV1": {
+           "content": "Erledigt um 09:12"
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "More Done Row",
+         "width": "fill_container",
+         "padding": [
+          13,
+          16,
+          13,
+          54
+         ],
+         "c": [
+          {
+           "type": "text",
+           "name": "More Done Label",
+           "width": "fill_container",
+           "fill": "$label2",
+           "fontSize": 15,
+           "fontWeight": "500",
+           "content": "5 weitere erledigt",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "icon",
+           "name": "Chev",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-down"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ref",
+   "name": "Tab Bar",
+   "ref": "CeV7t",
+   "layoutPosition": "absolute",
+   "x": 0,
+   "y": 748
+  },
+  {
+   "type": "frame",
+   "name": "Streak Toast",
+   "width": 350,
+   "height": 56,
+   "cornerRadius": 28,
+   "padding": [
+    0,
+    8,
+    0,
+    20
+   ],
+   "gap": 12,
+   "alignItems": "center",
+   "effect": [
+    {
+     "type": "shadow",
+     "shadowType": "outer",
+     "color": "#00000026",
+     "offset": {
+      "x": 0,
+      "y": 6
+     },
+     "blur": 20
+    },
+    {
+     "type": "glass",
+     "tint": "#000000D9",
+     "refraction": 24,
+     "depth": 10,
+     "blur": 10
+    }
+   ],
+   "layoutPosition": "absolute",
+   "x": 20,
+   "y": 678,
+   "c": [
+    {
+     "type": "rectangle",
+     "name": "Toast Cell",
+     "width": 16,
+     "height": 16,
+     "fill": "$accent",
+     "cornerRadius": 4
+    },
+    {
+     "type": "text",
+     "name": "Toast Text",
+     "width": "fill_container",
+     "fill": "#FFFFFF",
+     "fontSize": 15,
+     "fontWeight": "700",
+     "content": "Streak gesichert: 13 Tage",
+     "textGrowth": "fixed-width"
+    },
+    {
+     "type": "frame",
+     "name": "Toast Action",
+     "fill": "#FFFFFF26",
+     "cornerRadius": 20,
+     "padding": [
+      9,
+      14
+     ],
+     "c": [
+      {
+       "type": "text",
+       "name": "Toast Action Label",
+       "fill": "#FFFFFF",
+       "fontSize": 14,
+       "fontWeight": "700",
+       "content": "Teilen"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

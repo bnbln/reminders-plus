@@ -1,0 +1,534 @@
+{
+ "penNodeId": "i5KOCi",
+ "type": "frame",
+ "name": "E1 Erster Start",
+ "width": 390,
+ "height": 844,
+ "fill": "$sys-bg",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0"
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    20
+   ],
+   "gap": 22,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "width": "fill_container",
+     "gap": 10,
+     "justifyContent": "end",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Search Button",
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "search"
+        }
+       }
+      },
+      {
+       "type": "ref",
+       "name": "More Button",
+       "ref": "pVSun"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Hero",
+     "width": "fill_container",
+     "gap": 14,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "Title",
+       "fill": "#000000",
+       "fontSize": 34,
+       "fontWeight": "800",
+       "letterSpacing": -0.8,
+       "content": "Heute"
+      },
+      {
+       "type": "text",
+       "name": "Date Line",
+       "fill": "$label2",
+       "fontSize": 15,
+       "fontWeight": "600",
+       "content": "Samstag, 13. Dezember"
+      },
+      {
+       "type": "frame",
+       "name": "Count Row",
+       "width": "fill_container",
+       "alignItems": "end",
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Count Group",
+         "gap": 6,
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Done Count",
+           "fill": "#C7C7CC",
+           "fontSize": 96,
+           "fontWeight": "900",
+           "letterSpacing": -5,
+           "lineHeight": 0.9,
+           "content": "0"
+          },
+          {
+           "type": "text",
+           "name": "Total Count",
+           "fill": "#C7C7CC",
+           "fontSize": 40,
+           "fontWeight": "800",
+           "letterSpacing": -1.5,
+           "lineHeight": 1.5,
+           "enabled": false
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Streak",
+         "padding": [
+          0,
+          0,
+          10,
+          0
+         ],
+         "layout": "vertical",
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Streak Value",
+           "fill": "#C7C7CC",
+           "fontSize": 28,
+           "fontWeight": "900",
+           "letterSpacing": -1,
+           "content": "–"
+          },
+          {
+           "type": "text",
+           "name": "Streak Label",
+           "fill": "$label2",
+           "fontSize": 13,
+           "fontWeight": "600",
+           "content": "Noch kein Streak"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Progress Segments",
+       "width": "fill_container",
+       "height": 20,
+       "gap": 5,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Segment 1",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 2",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 3",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 4",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 5",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 6",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 7",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 8",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#0000000A",
+         "stroke": "#0000001F",
+         "strokeWidth": 1,
+         "strokeDash": [
+          3,
+          3
+         ],
+         "cornerRadius": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Starter",
+     "width": "fill_container",
+     "gap": 8,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Starter Head",
+       "padding": [
+        0,
+        4
+       ],
+       "c": [
+        {
+         "type": "text",
+         "name": "Starter Label",
+         "fill": "#000000",
+         "fontSize": 20,
+         "fontWeight": "800",
+         "letterSpacing": -0.4,
+         "content": "Leg los mit einem Vorschlag"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Starter Card",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 26,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Starter 2 Liter Wasser trinken",
+         "width": "fill_container",
+         "stroke": "$sep",
+         "strokeWidth": {
+          "bottom": 0.5
+         },
+         "padding": [
+          12,
+          16
+         ],
+         "gap": 14,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Starter Plus",
+           "width": 24,
+           "height": 24,
+           "fill": "#FF4F001A",
+           "cornerRadius": 7,
+           "alignItems": "center",
+           "justifyContent": "center",
+           "c": [
+            {
+             "type": "icon",
+             "name": "Starter Plus Icon",
+             "width": 15,
+             "height": 15,
+             "fill": "$accent",
+             "icon": "plus",
+             "weight": 700
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "name": "Starter Texts",
+           "width": "fill_container",
+           "gap": 2,
+           "layout": "vertical",
+           "c": [
+            {
+             "type": "text",
+             "name": "Starter Title",
+             "fill": "#000000",
+             "fontSize": 17,
+             "fontWeight": "normal",
+             "content": "2 Liter Wasser trinken"
+            },
+            {
+             "type": "text",
+             "name": "Starter Meta",
+             "fill": "$label2",
+             "fontSize": 14,
+             "fontWeight": "normal",
+             "content": "Täglich"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Starter Woche planen",
+         "width": "fill_container",
+         "stroke": "$sep",
+         "strokeWidth": {
+          "bottom": 0.5
+         },
+         "padding": [
+          12,
+          16
+         ],
+         "gap": 14,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Starter Plus",
+           "width": 24,
+           "height": 24,
+           "fill": "#FF4F001A",
+           "cornerRadius": 7,
+           "alignItems": "center",
+           "justifyContent": "center",
+           "c": [
+            {
+             "type": "icon",
+             "name": "Starter Plus Icon",
+             "width": 15,
+             "height": 15,
+             "fill": "$accent",
+             "icon": "plus",
+             "weight": 700
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "name": "Starter Texts",
+           "width": "fill_container",
+           "gap": 2,
+           "layout": "vertical",
+           "c": [
+            {
+             "type": "text",
+             "name": "Starter Title",
+             "fill": "#000000",
+             "fontSize": 17,
+             "fontWeight": "normal",
+             "content": "Woche planen"
+            },
+            {
+             "type": "text",
+             "name": "Starter Meta",
+             "fill": "$label2",
+             "fontSize": 14,
+             "fontWeight": "normal",
+             "content": "Sonntags, 18:00"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Starter Steuererklärung 2025",
+         "width": "fill_container",
+         "padding": [
+          12,
+          16
+         ],
+         "gap": 14,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Starter Plus",
+           "width": 24,
+           "height": 24,
+           "fill": "#FF4F001A",
+           "cornerRadius": 7,
+           "alignItems": "center",
+           "justifyContent": "center",
+           "c": [
+            {
+             "type": "icon",
+             "name": "Starter Plus Icon",
+             "width": 15,
+             "height": 15,
+             "fill": "$accent",
+             "icon": "plus",
+             "weight": 700
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "name": "Starter Texts",
+           "width": "fill_container",
+           "gap": 2,
+           "layout": "vertical",
+           "c": [
+            {
+             "type": "text",
+             "name": "Starter Title",
+             "fill": "#000000",
+             "fontSize": 17,
+             "fontWeight": "normal",
+             "content": "Steuererklärung 2025"
+            },
+            {
+             "type": "text",
+             "name": "Starter Meta",
+             "fill": "$label2",
+             "fontSize": 14,
+             "fontWeight": "normal",
+             "content": "Bis 31. Juli 2026"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ref",
+   "name": "Tab Bar",
+   "ref": "CeV7t",
+   "layoutPosition": "absolute",
+   "x": 0,
+   "y": 748
+  },
+  {
+   "type": "frame",
+   "name": "Plus Hint",
+   "fill": "#000000",
+   "cornerRadius": 16,
+   "padding": [
+    10,
+    14
+   ],
+   "gap": 6,
+   "alignItems": "center",
+   "layoutPosition": "absolute",
+   "x": 166,
+   "y": 690,
+   "c": [
+    {
+     "type": "text",
+     "name": "Hint Text",
+     "fill": "#FFFFFF",
+     "fontSize": 14,
+     "fontWeight": "600",
+     "content": "Oder schreib einfach los"
+    },
+    {
+     "type": "icon",
+     "name": "Hint Arrow",
+     "width": 16,
+     "height": 16,
+     "fill": "$accent",
+     "icon": "arrow-down-right"
+    }
+   ]
+  }
+ ]
+}

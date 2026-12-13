@@ -14,7 +14,7 @@ import {
   preloadStreakAccentBackgroundAssets,
   StreakAccentBackground,
 } from "@/components/ui/streak-accent-background";
-import { Colors } from "@/constants/theme";
+import { Colors, Typography } from "@/constants/theme";
 import { HomeFiltersProvider } from "@/context/home-filters-store";
 import { PremiumProvider } from "@/context/premium-store";
 import { TaskCreateProvider } from "@/context/task-create-context";
@@ -43,8 +43,12 @@ export default function RootLayout() {
       ...baseTheme,
       colors: {
         ...baseTheme.colors,
+        primary: Colors[theme].accent,
         background: Colors[theme].background,
         card: Colors[theme].background,
+        text: Colors[theme].label,
+        border: Colors[theme].separator,
+        notification: Colors[theme].accent,
       },
     };
   }, [theme]);
@@ -58,7 +62,10 @@ export default function RootLayout() {
       headerTintColor: Colors[theme].text,
       headerTitleAlign: "left" as const,
       headerTitleStyle: { color: Colors[theme].text },
-      headerLargeTitleStyle: { color: Colors[theme].text },
+      headerLargeTitleStyle: {
+        color: Colors[theme].text,
+        fontWeight: Typography.largeTitle.fontWeight,
+      },
     }),
     [theme, themedContentStyle],
   );

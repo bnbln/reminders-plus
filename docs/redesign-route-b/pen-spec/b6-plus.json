@@ -1,0 +1,404 @@
+{
+ "penNodeId": "LQ01Z",
+ "type": "frame",
+ "name": "B6 Plus",
+ "width": 390,
+ "height": 844,
+ "fill": "#FFFFFF",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0"
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    24,
+    30,
+    24
+   ],
+   "gap": 18,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "width": "fill_container",
+     "justifyContent": "end",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Close",
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "x"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "ref",
+     "name": "Logo",
+     "ref": "etPjz"
+    },
+    {
+     "type": "frame",
+     "name": "Headline",
+     "width": "fill_container",
+     "gap": 10,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "Headline Text",
+       "fill": "#000000",
+       "fontSize": 64,
+       "fontWeight": "900",
+       "letterSpacing": -3,
+       "lineHeight": 0.98,
+       "content": "Das Plus."
+      },
+      {
+       "type": "text",
+       "name": "Headline Sub",
+       "fill": "$label2",
+       "fontSize": 20,
+       "fontWeight": "700",
+       "content": "Alles aus Free – und:"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Features",
+     "width": "fill_container",
+     "gap": 14,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Unbegrenzte Listen Feature",
+       "width": "fill_container",
+       "gap": 12,
+       "c": [
+        {
+         "type": "frame",
+         "name": "Unbegrenzte Listen Mark",
+         "width": 22,
+         "height": 22,
+         "fill": "$accent",
+         "cornerRadius": 11,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Unbegrenzte Listen Check",
+           "width": 13,
+           "height": 13,
+           "fill": "#FFFFFF",
+           "icon": "check",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Unbegrenzte Listen Texts",
+         "width": "fill_container",
+         "gap": 2,
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Unbegrenzte Listen Title",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "700",
+           "content": "Unbegrenzte Listen"
+          },
+          {
+           "type": "text",
+           "name": "Unbegrenzte Listen Sub",
+           "fill": "$label2",
+           "fontSize": 15,
+           "fontWeight": "normal",
+           "content": "statt 4 im Free-Plan"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Assist Feature",
+       "width": "fill_container",
+       "gap": 12,
+       "c": [
+        {
+         "type": "frame",
+         "name": "Assist Mark",
+         "width": 22,
+         "height": 22,
+         "fill": "$accent",
+         "cornerRadius": 11,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Assist Check",
+           "width": 13,
+           "height": 13,
+           "fill": "#FFFFFF",
+           "icon": "check",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Assist Texts",
+         "width": "fill_container",
+         "gap": 2,
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Assist Title",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "700",
+           "content": "Assist"
+          },
+          {
+           "type": "text",
+           "name": "Assist Sub",
+           "fill": "$label2",
+           "fontSize": 15,
+           "fontWeight": "normal",
+           "content": "Aufgaben aus ganzen Sätzen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "iCloud Sync Feature",
+       "width": "fill_container",
+       "gap": 12,
+       "c": [
+        {
+         "type": "frame",
+         "name": "iCloud Sync Mark",
+         "width": 22,
+         "height": 22,
+         "fill": "$accent",
+         "cornerRadius": 11,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "iCloud Sync Check",
+           "width": 13,
+           "height": 13,
+           "fill": "#FFFFFF",
+           "icon": "check",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "iCloud Sync Texts",
+         "width": "fill_container",
+         "gap": 2,
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "iCloud Sync Title",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "700",
+           "content": "iCloud Sync"
+          },
+          {
+           "type": "text",
+           "name": "iCloud Sync Sub",
+           "fill": "$label2",
+           "fontSize": 15,
+           "fontWeight": "normal",
+           "content": "iPhone, iPad und Mac immer gleich"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Spacer",
+     "width": "fill_container",
+     "height": "fill_container"
+    },
+    {
+     "type": "frame",
+     "name": "Plans",
+     "width": "fill_container",
+     "gap": 10,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Plan Einmalig",
+       "width": "fill_container",
+       "height": 60,
+       "fill": "#FFFFFF",
+       "stroke": "#000000",
+       "strokeWidth": 2,
+       "cornerRadius": 20,
+       "padding": [
+        0,
+        18
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Einmalig Radio",
+         "width": 24,
+         "height": 24,
+         "fill": "#000000",
+         "cornerRadius": 12,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Radio Check",
+           "width": 14,
+           "height": 14,
+           "fill": "#FFFFFF",
+           "icon": "check",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Einmalig Name",
+         "width": "fill_container",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Einmalig",
+         "textGrowth": "fixed-width"
+        },
+        {
+         "type": "text",
+         "name": "Einmalig Price",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "800",
+         "content": "24,99 €"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Plan Monatlich",
+       "width": "fill_container",
+       "height": 60,
+       "fill": "#F2F2F7",
+       "cornerRadius": 20,
+       "padding": [
+        0,
+        18
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "ellipse",
+         "name": "Monatlich Radio",
+         "width": 24,
+         "height": 24,
+         "stroke": "#C7C7CC",
+         "strokeWidth": 2
+        },
+        {
+         "type": "text",
+         "name": "Monatlich Name",
+         "width": "fill_container",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Monatlich",
+         "textGrowth": "fixed-width"
+        },
+        {
+         "type": "text",
+         "name": "Monatlich Price",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "500",
+         "content": "2,99 € / Monat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "CTA",
+     "width": "fill_container",
+     "height": 58,
+     "fill": "#000000",
+     "cornerRadius": 29,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "c": [
+      {
+       "type": "text",
+       "name": "CTA Label",
+       "fill": "#FFFFFF",
+       "fontSize": 17,
+       "fontWeight": "700",
+       "content": "Plus freischalten"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Legal Row",
+     "width": "fill_container",
+     "justifyContent": "center",
+     "c": [
+      {
+       "type": "text",
+       "name": "Legal",
+       "fill": "$label2",
+       "fontSize": 13,
+       "fontWeight": "normal",
+       "content": "Wiederherstellen · AGB · Datenschutz"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

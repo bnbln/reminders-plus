@@ -1,0 +1,854 @@
+{
+ "penNodeId": "fAawP",
+ "type": "frame",
+ "name": "B3 Aufgabe",
+ "width": 390,
+ "height": 844,
+ "fill": "$sys-bg",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0"
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    20
+   ],
+   "gap": 20,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Nav",
+     "width": "fill_container",
+     "justifyContent": "space_between",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Back",
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "chevron-left",
+         "width": 24,
+         "height": 24
+        }
+       }
+      },
+      {
+       "type": "frame",
+       "name": "Nav Right",
+       "gap": 10,
+       "c": [
+        {
+         "type": "ref",
+         "name": "Share",
+         "ref": "pVSun",
+         "descendants": {
+          "I2Ocq": {
+           "icon": "share"
+          }
+         }
+        },
+        {
+         "type": "ref",
+         "name": "More",
+         "ref": "pVSun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Title Block",
+     "width": "fill_container",
+     "padding": [
+      0,
+      4
+     ],
+     "gap": 6,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "List Label",
+       "fill": "$accent",
+       "fontSize": 13,
+       "fontWeight": "700",
+       "letterSpacing": 0.8,
+       "content": "ARBEIT"
+      },
+      {
+       "type": "text",
+       "name": "Task Title",
+       "width": "fill_container",
+       "fill": "#000000",
+       "fontSize": 30,
+       "fontWeight": "800",
+       "letterSpacing": -0.8,
+       "lineHeight": 1.1,
+       "content": "Pitch-Deck finalisieren",
+       "textGrowth": "fixed-width"
+      },
+      {
+       "type": "text",
+       "name": "Task Notes",
+       "fill": "$label2",
+       "fontSize": 17,
+       "fontWeight": "normal",
+       "content": "Q4-Zahlen rein, Folie 7 neu, an Lena."
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "When Group",
+     "width": "fill_container",
+     "fill": "#FFFFFF",
+     "cornerRadius": 26,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Datum Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Datum Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Datum Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "calendar",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Datum Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Datum Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Datum"
+          },
+          {
+           "type": "text",
+           "name": "Datum Sub",
+           "fill": "$accent",
+           "fontSize": 13,
+           "fontWeight": "500",
+           "content": "Heute"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Datum Switch",
+         "width": 62,
+         "height": 28,
+         "fill": "$accent",
+         "cornerRadius": 14,
+         "layout": "none",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Knob",
+           "width": 36,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "cornerRadius": 12,
+           "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000026",
+            "offset": {
+             "x": 0,
+             "y": 2
+            },
+            "blur": 6
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Separator",
+       "width": "fill_container",
+       "padding": [
+        0,
+        0,
+        0,
+        58
+       ],
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Line",
+         "width": "fill_container",
+         "height": 0.5,
+         "fill": "$sep"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Uhrzeit Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Uhrzeit Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Uhrzeit Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "alarm-clock",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Uhrzeit Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Uhrzeit Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Uhrzeit"
+          },
+          {
+           "type": "text",
+           "name": "Uhrzeit Sub",
+           "fill": "$accent",
+           "fontSize": 13,
+           "fontWeight": "500",
+           "content": "11:30"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Uhrzeit Switch",
+         "width": 62,
+         "height": 28,
+         "fill": "$accent",
+         "cornerRadius": 14,
+         "layout": "none",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Knob",
+           "width": 36,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "cornerRadius": 12,
+           "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000026",
+            "offset": {
+             "x": 0,
+             "y": 2
+            },
+            "blur": 6
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Separator",
+       "width": "fill_container",
+       "padding": [
+        0,
+        0,
+        0,
+        58
+       ],
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Line",
+         "width": "fill_container",
+         "height": 0.5,
+         "fill": "$sep"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Wiederholen Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Wiederholen Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Wiederholen Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "repeat",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Wiederholen Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Wiederholen Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Wiederholen"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Wiederholen Value",
+         "fill": "$label2",
+         "fontSize": 17,
+         "fontWeight": "normal",
+         "content": "Nie"
+        },
+        {
+         "type": "icon",
+         "name": "Wiederholen Chevron",
+         "width": 16,
+         "height": 16,
+         "fill": "#C7C7CC",
+         "icon": "chevron-right"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Meta Group",
+     "width": "fill_container",
+     "fill": "#FFFFFF",
+     "cornerRadius": 26,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Ort Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Ort Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Ort Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "map-pin",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Ort Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Ort Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Ort"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Ort Switch",
+         "width": 62,
+         "height": 28,
+         "fill": "#E9E9EA",
+         "cornerRadius": 14,
+         "layout": "none",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Knob",
+           "width": 36,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "cornerRadius": 12,
+           "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000026",
+            "offset": {
+             "x": 0,
+             "y": 2
+            },
+            "blur": 6
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Separator",
+       "width": "fill_container",
+       "padding": [
+        0,
+        0,
+        0,
+        58
+       ],
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Line",
+         "width": "fill_container",
+         "height": 0.5,
+         "fill": "$sep"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Markiert Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Markiert Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Markiert Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "flag",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Markiert Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Markiert Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Markiert"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Markiert Switch",
+         "width": 62,
+         "height": 28,
+         "fill": "#E9E9EA",
+         "cornerRadius": 14,
+         "layout": "none",
+         "c": [
+          {
+           "type": "frame",
+           "name": "Knob",
+           "width": 36,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "cornerRadius": 12,
+           "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000026",
+            "offset": {
+             "x": 0,
+             "y": 2
+            },
+            "blur": 6
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Separator",
+       "width": "fill_container",
+       "padding": [
+        0,
+        0,
+        0,
+        58
+       ],
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Line",
+         "width": "fill_container",
+         "height": 0.5,
+         "fill": "$sep"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Liste Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Liste Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Liste Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "list",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Liste Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Liste Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Liste"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Liste Value",
+         "fill": "$label2",
+         "fontSize": 17,
+         "fontWeight": "normal",
+         "content": "Arbeit"
+        },
+        {
+         "type": "icon",
+         "name": "Liste Chevron",
+         "width": 16,
+         "height": 16,
+         "fill": "#C7C7CC",
+         "icon": "chevron-right"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Separator",
+       "width": "fill_container",
+       "padding": [
+        0,
+        0,
+        0,
+        58
+       ],
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Line",
+         "width": "fill_container",
+         "height": 0.5,
+         "fill": "$sep"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Unteraufgaben Row",
+       "width": "fill_container",
+       "height": 52,
+       "padding": [
+        0,
+        16
+       ],
+       "gap": 12,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Unteraufgaben Badge",
+         "width": 30,
+         "height": 30,
+         "fill": "#1C1C1E",
+         "cornerRadius": 8,
+         "alignItems": "center",
+         "justifyContent": "center",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Unteraufgaben Glyph",
+           "width": 17,
+           "height": 17,
+           "fill": "#FFFFFF",
+           "icon": "list-checks",
+           "weight": 600
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Unteraufgaben Texts",
+         "width": "fill_container",
+         "layout": "vertical",
+         "c": [
+          {
+           "type": "text",
+           "name": "Unteraufgaben Label",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Unteraufgaben"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Unteraufgaben Value",
+         "fill": "$label2",
+         "fontSize": 17,
+         "fontWeight": "normal",
+         "content": "2 von 3"
+        },
+        {
+         "type": "icon",
+         "name": "Unteraufgaben Chevron",
+         "width": 16,
+         "height": 16,
+         "fill": "#C7C7CC",
+         "icon": "chevron-right"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "name": "Bottom Bar",
+   "width": 350,
+   "height": 60,
+   "gap": 10,
+   "layoutPosition": "absolute",
+   "x": 20,
+   "y": 752,
+   "c": [
+    {
+     "type": "frame",
+     "name": "Complete",
+     "width": "fill_container",
+     "height": "fill_container",
+     "fill": "#000000",
+     "cornerRadius": 30,
+     "gap": 8,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "c": [
+      {
+       "type": "icon",
+       "name": "Complete Icon",
+       "width": 22,
+       "height": 22,
+       "fill": "#FFFFFF",
+       "icon": "check",
+       "weight": 700
+      },
+      {
+       "type": "text",
+       "name": "Complete Label",
+       "fill": "#FFFFFF",
+       "fontSize": 17,
+       "fontWeight": "700",
+       "content": "Erledigt"
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Delete",
+     "width": 60,
+     "height": 60,
+     "stroke": "#FFFFFFCC",
+     "strokeWidth": 1,
+     "cornerRadius": 30,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#0000001A",
+       "offset": {
+        "x": 0,
+        "y": 4
+       },
+       "blur": 16
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF8C",
+       "refraction": 28,
+       "depth": 10,
+       "blur": 8
+      }
+     ],
+     "c": [
+      {
+       "type": "icon",
+       "name": "Delete Icon",
+       "width": 22,
+       "height": 22,
+       "fill": "#FF3B30",
+       "icon": "trash-2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

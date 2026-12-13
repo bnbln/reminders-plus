@@ -15,6 +15,7 @@ type StreakAccentBackgroundProps = {
 };
 
 const STREAK_BACKGROUND_SOURCES: Record<AccentColorId, number> = {
+  signal: require("../../assets/images/streak-backgrounds/orange.png"),
   blue: require("../../assets/images/streak-backgrounds/blue.png"),
   red: require("../../assets/images/streak-backgrounds/red.png"),
   green: require("../../assets/images/streak-backgrounds/green.png"),

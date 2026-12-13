@@ -1,0 +1,771 @@
+{
+ "penNodeId": "W21Dej",
+ "type": "frame",
+ "name": "B5 Listen",
+ "width": 390,
+ "height": 844,
+ "fill": "$sys-bg",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0"
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    20
+   ],
+   "gap": 20,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "width": "fill_container",
+     "gap": 10,
+     "justifyContent": "end",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Add List",
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "plus"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "name": "Title",
+     "fill": "#000000",
+     "fontSize": 34,
+     "fontWeight": "800",
+     "letterSpacing": -0.8,
+     "content": "Listen"
+    },
+    {
+     "type": "frame",
+     "name": "Smart Row 1",
+     "width": "fill_container",
+     "gap": 12,
+     "c": [
+      {
+       "type": "frame",
+       "name": "Smart Heute",
+       "width": "fill_container",
+       "fill": "#000000",
+       "cornerRadius": 24,
+       "padding": 16,
+       "gap": 14,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Heute Top",
+         "width": "fill_container",
+         "alignItems": "center",
+         "justifyContent": "space_between",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Heute Icon",
+           "width": 24,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "icon": "sun",
+           "weight": 500
+          },
+          {
+           "type": "text",
+           "name": "Heute Number",
+           "fill": "#FFFFFF",
+           "fontSize": 34,
+           "fontWeight": "900",
+           "letterSpacing": -1.2,
+           "content": "3"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Heute Name",
+         "fill": "#FFFFFF",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Heute"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Smart Geplant",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 24,
+       "padding": 16,
+       "gap": 14,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Geplant Top",
+         "width": "fill_container",
+         "alignItems": "center",
+         "justifyContent": "space_between",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Geplant Icon",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "icon": "calendar",
+           "weight": 500
+          },
+          {
+           "type": "text",
+           "name": "Geplant Number",
+           "fill": "#000000",
+           "fontSize": 34,
+           "fontWeight": "900",
+           "letterSpacing": -1.2,
+           "content": "12"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Geplant Name",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Geplant"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Smart Row 2",
+     "width": "fill_container",
+     "gap": 12,
+     "c": [
+      {
+       "type": "frame",
+       "name": "Smart Alle",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 24,
+       "padding": 16,
+       "gap": 14,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Alle Top",
+         "width": "fill_container",
+         "alignItems": "center",
+         "justifyContent": "space_between",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Alle Icon",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "icon": "inbox",
+           "weight": 500
+          },
+          {
+           "type": "text",
+           "name": "Alle Number",
+           "fill": "#000000",
+           "fontSize": 34,
+           "fontWeight": "900",
+           "letterSpacing": -1.2,
+           "content": "41"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Alle Name",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Alle"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Smart Erledigt",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 24,
+       "padding": 16,
+       "gap": 14,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Erledigt Top",
+         "width": "fill_container",
+         "alignItems": "center",
+         "justifyContent": "space_between",
+         "c": [
+          {
+           "type": "icon",
+           "name": "Erledigt Icon",
+           "width": 24,
+           "height": 24,
+           "fill": "#000000",
+           "icon": "check",
+           "weight": 500
+          },
+          {
+           "type": "text",
+           "name": "Erledigt Number",
+           "fill": "#000000",
+           "fontSize": 34,
+           "fontWeight": "900",
+           "letterSpacing": -1.2,
+           "content": "128"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "name": "Erledigt Name",
+         "fill": "#000000",
+         "fontSize": 17,
+         "fontWeight": "700",
+         "content": "Erledigt"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "My Lists",
+     "width": "fill_container",
+     "gap": 8,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "My Lists Label",
+       "fill": "#000000",
+       "fontSize": 20,
+       "fontWeight": "800",
+       "letterSpacing": -0.4,
+       "content": "Meine Listen"
+      },
+      {
+       "type": "frame",
+       "name": "My Lists Card",
+       "width": "fill_container",
+       "fill": "#FFFFFF",
+       "cornerRadius": 26,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Arbeit Row",
+         "width": "fill_container",
+         "height": 52,
+         "padding": [
+          0,
+          16
+         ],
+         "gap": 12,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "text",
+           "name": "Arbeit Name",
+           "width": "fill_container",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Arbeit",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "frame",
+           "name": "Arbeit Cells",
+           "gap": 3,
+           "c": [
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "name": "Arbeit Count",
+           "fill": "$label2",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "5"
+          },
+          {
+           "type": "icon",
+           "name": "Arbeit Chevron",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-right"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          16
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Zuhause Row",
+         "width": "fill_container",
+         "height": 52,
+         "padding": [
+          0,
+          16
+         ],
+         "gap": 12,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "text",
+           "name": "Zuhause Name",
+           "width": "fill_container",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Zuhause",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "frame",
+           "name": "Zuhause Cells",
+           "gap": 3,
+           "c": [
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "name": "Zuhause Count",
+           "fill": "$label2",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "3"
+          },
+          {
+           "type": "icon",
+           "name": "Zuhause Chevron",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-right"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          16
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Selfcare Row",
+         "width": "fill_container",
+         "height": 52,
+         "padding": [
+          0,
+          16
+         ],
+         "gap": 12,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "text",
+           "name": "Selfcare Name",
+           "width": "fill_container",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Selfcare",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "frame",
+           "name": "Selfcare Cells",
+           "gap": 3,
+           "c": [
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "name": "Selfcare Count",
+           "fill": "$label2",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "1"
+          },
+          {
+           "type": "icon",
+           "name": "Selfcare Chevron",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-right"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          16
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "$sep"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Lissabon Row",
+         "width": "fill_container",
+         "height": 52,
+         "padding": [
+          0,
+          16
+         ],
+         "gap": 12,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "text",
+           "name": "Lissabon Name",
+           "width": "fill_container",
+           "fill": "#000000",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "Lissabon",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "frame",
+           "name": "Lissabon Cells",
+           "gap": 3,
+           "c": [
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "$accent",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            },
+            {
+             "type": "rectangle",
+             "name": "Cell",
+             "width": 8,
+             "height": 8,
+             "fill": "#0000001A",
+             "cornerRadius": 2
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "name": "Lissabon Count",
+           "fill": "$label2",
+           "fontSize": 17,
+           "fontWeight": "normal",
+           "content": "11"
+          },
+          {
+           "type": "icon",
+           "name": "Lissabon Chevron",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-right"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Limit Hint",
+       "width": "fill_container",
+       "padding": 4,
+       "gap": 6,
+       "alignItems": "center",
+       "c": [
+        {
+         "type": "text",
+         "name": "Limit Text",
+         "fill": "$label2",
+         "fontSize": 13,
+         "fontWeight": "normal",
+         "content": "4 von 4 Listen im Free-Plan."
+        },
+        {
+         "type": "text",
+         "name": "Limit Link",
+         "fill": "$accent",
+         "fontSize": 13,
+         "fontWeight": "700",
+         "content": "Mehr mit Plus"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ref",
+   "name": "Tab Bar",
+   "ref": "CeV7t",
+   "descendants": {
+    "e8TuZ": {
+     "fill": "#00000000"
+    },
+    "whWuw": {
+     "fill": "#000000"
+    },
+    "EuU8y": {
+     "fill": "#000000"
+    },
+    "XwP4j": {
+     "fill": "#0000000F"
+    },
+    "cvv4P": {
+     "fill": "$accent"
+    },
+    "aLDiN": {
+     "fill": "$accent"
+    },
+    "vHR4M": {
+     "fill": "#00000000"
+    },
+    "H3g0g6": {
+     "fill": "#000000"
+    },
+    "ULw5M": {
+     "fill": "#000000"
+    },
+    "d5maU": {
+     "fill": "#00000000"
+    },
+    "eAAye": {
+     "fill": "#000000"
+    },
+    "OWfUq": {
+     "fill": "#000000"
+    }
+   },
+   "layoutPosition": "absolute",
+   "x": 0,
+   "y": 748
+  }
+ ]
+}

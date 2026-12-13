@@ -1,0 +1,323 @@
+{
+ "_note": "Wiederverwendbare Route-B-Komponenten aus reminders-plus-redesign.pen. $-Werte sind Pen-Variablen (siehe variables).",
+ "variables": {
+  "accent": "#FF4F00",
+  "sys-bg": "#F2F2F7",
+  "sep": "#3C3C4326",
+  "label2": "#3C3C4399",
+  "black": "#000000"
+ },
+ "components": {
+  "etPjz": {
+   "penNodeId": "etPjz",
+   "type": "frame",
+   "name": "B Logo",
+   "width": 120,
+   "height": 120,
+   "fill": "$accent",
+   "cornerRadius": 27,
+   "alignItems": "center",
+   "justifyContent": "center",
+   "c": [
+    {
+     "type": "path",
+     "name": "B Plus",
+     "width": 58,
+     "height": 58,
+     "stroke": "#FFFFFF",
+     "strokeWidth": 14,
+     "strokeLinecap": "round",
+     "viewBox": [
+      0,
+      0,
+      58,
+      58
+     ]
+    }
+   ]
+  },
+  "CeV7t": {
+   "penNodeId": "CeV7t",
+   "type": "frame",
+   "name": "B Tab Bar",
+   "width": 390,
+   "padding": [
+    6,
+    20,
+    28,
+    20
+   ],
+   "gap": 12,
+   "alignItems": "center",
+   "c": [
+    {
+     "type": "frame",
+     "name": "B Tab Capsule",
+     "width": "fill_container",
+     "height": 62,
+     "stroke": "#FFFFFFCC",
+     "strokeWidth": 1,
+     "cornerRadius": 31,
+     "padding": 4,
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#0000001A",
+       "offset": {
+        "x": 0,
+        "y": 4
+       },
+       "blur": 16
+      },
+      {
+       "type": "glass",
+       "tint": "#FFFFFF8C",
+       "refraction": 28,
+       "depth": 10,
+       "blur": 8
+      }
+     ],
+     "c": [
+      {
+       "type": "frame",
+       "name": "B Tab Heute (selected)",
+       "width": "fill_container",
+       "height": "fill_container",
+       "fill": "#0000000D",
+       "cornerRadius": 27,
+       "gap": 1,
+       "layout": "vertical",
+       "alignItems": "center",
+       "justifyContent": "center",
+       "c": [
+        {
+         "type": "icon",
+         "name": "Heute Tab Icon",
+         "width": 24,
+         "height": 24,
+         "fill": "$accent",
+         "icon": "circle-check"
+        },
+        {
+         "type": "text",
+         "name": "Heute Tab Label",
+         "fill": "$accent",
+         "fontSize": 10,
+         "fontWeight": "600",
+         "content": "Heute"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "B Tab Listen",
+       "fill": "#00000000",
+       "cornerRadius": 27,
+       "gap": 1,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "icon",
+         "width": 24,
+         "height": 24,
+         "fill": "#000000",
+         "icon": "list"
+        },
+        {
+         "type": "text",
+         "fill": "#000000",
+         "fontSize": 10,
+         "fontWeight": "600",
+         "content": "Listen"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "B Tab Notizen",
+       "c": [
+        {
+         "type": "icon",
+         "width": 24,
+         "height": 24,
+         "fill": "#000000",
+         "icon": "notebook-text"
+        },
+        {
+         "type": "text",
+         "fontSize": 10,
+         "fontWeight": "600",
+         "content": "Notizen"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "B Tab Verlauf",
+       "c": [
+        {
+         "type": "icon",
+         "width": 24,
+         "height": 24,
+         "fill": "#000000",
+         "icon": "grid-3x3"
+        },
+        {
+         "type": "text",
+         "fontSize": 10,
+         "fontWeight": "600",
+         "content": "Verlauf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "B Add",
+     "width": 62,
+     "height": 62,
+     "stroke": "#FFFFFF40",
+     "strokeWidth": 1,
+     "cornerRadius": 22,
+     "alignItems": "center",
+     "justifyContent": "center",
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#FF4F0040",
+       "offset": {
+        "x": 0,
+        "y": 4
+       },
+       "blur": 14
+      },
+      {
+       "type": "glass",
+       "tint": "#FF4F00F2",
+       "refraction": 22,
+       "depth": 10,
+       "blur": 2
+      }
+     ],
+     "c": [
+      {
+       "type": "path",
+       "name": "B Add Plus",
+       "width": 26,
+       "height": 26,
+       "stroke": "#FFFFFF",
+       "strokeWidth": 6.5,
+       "strokeLinecap": "round",
+       "viewBox": [
+        0,
+        0,
+        58,
+        58
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "iNTYq": {
+   "penNodeId": "iNTYq",
+   "type": "frame",
+   "name": "B Row",
+   "width": 350,
+   "padding": [
+    12,
+    16
+   ],
+   "gap": 14,
+   "alignItems": "center",
+   "c": [
+    {
+     "type": "ellipse",
+     "name": "B Check",
+     "width": 24,
+     "height": 24,
+     "stroke": "#C7C7CC",
+     "strokeWidth": 2
+    },
+    {
+     "type": "frame",
+     "name": "B Row Text",
+     "width": "fill_container",
+     "gap": 2,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "B Row Title",
+       "fill": "#000000",
+       "fontSize": 17,
+       "fontWeight": "normal",
+       "content": "Titel"
+      },
+      {
+       "type": "text",
+       "name": "B Row Meta",
+       "fill": "$label2",
+       "fontSize": 14,
+       "fontWeight": "normal",
+       "content": "Meta"
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "name": "B Row Flag",
+     "width": 16,
+     "height": 16,
+     "fill": "$accent",
+     "icon": "flag",
+     "enabled": false
+    }
+   ]
+  },
+  "pVSun": {
+   "penNodeId": "pVSun",
+   "type": "frame",
+   "name": "B Glass Button",
+   "width": 44,
+   "height": 44,
+   "stroke": "#FFFFFFCC",
+   "strokeWidth": 1,
+   "cornerRadius": 22,
+   "alignItems": "center",
+   "justifyContent": "center",
+   "effect": [
+    {
+     "type": "shadow",
+     "shadowType": "outer",
+     "color": "#0000001A",
+     "offset": {
+      "x": 0,
+      "y": 4
+     },
+     "blur": 16
+    },
+    {
+     "type": "glass",
+     "tint": "#FFFFFF8C",
+     "refraction": 28,
+     "depth": 10,
+     "blur": 8
+    }
+   ],
+   "c": [
+    {
+     "type": "icon",
+     "name": "B Glass Icon",
+     "width": 20,
+     "height": 20,
+     "fill": "#000000",
+     "icon": "ellipsis"
+    }
+   ]
+  }
+ }
+}

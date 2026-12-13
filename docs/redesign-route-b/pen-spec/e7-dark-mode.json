@@ -1,0 +1,671 @@
+{
+ "penNodeId": "g8EGt",
+ "type": "frame",
+ "name": "E7 Dark Mode",
+ "width": 390,
+ "height": 844,
+ "fill": "#000000",
+ "cornerRadius": 48,
+ "layout": "vertical",
+ "c": [
+  {
+   "type": "ref",
+   "name": "Status Bar",
+   "ref": "O38W0",
+   "descendants": {
+    "OMQkx": {
+     "fill": "#FFFFFF"
+    },
+    "lZQVZ": {
+     "fill": "#FFFFFF"
+    },
+    "vJ4qm": {
+     "fill": "#FFFFFF"
+    },
+    "uMYKS": {
+     "fill": "#FFFFFF"
+    }
+   }
+  },
+  {
+   "type": "frame",
+   "name": "Content",
+   "width": "fill_container",
+   "height": "fill_container",
+   "padding": [
+    0,
+    20
+   ],
+   "gap": 22,
+   "layout": "vertical",
+   "c": [
+    {
+     "type": "frame",
+     "name": "Toolbar",
+     "width": "fill_container",
+     "gap": 10,
+     "justifyContent": "end",
+     "c": [
+      {
+       "type": "ref",
+       "name": "Search Button",
+       "stroke": "#FFFFFF26",
+       "effect": [
+        {
+         "type": "shadow",
+         "shadowType": "outer",
+         "color": "#00000040",
+         "offset": {
+          "x": 0,
+          "y": 4
+         },
+         "blur": 16
+        },
+        {
+         "type": "glass",
+         "tint": "#2C2C2EA6",
+         "refraction": 28,
+         "depth": 10,
+         "blur": 8
+        }
+       ],
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "icon": "search",
+         "fill": "#FFFFFF"
+        }
+       }
+      },
+      {
+       "type": "ref",
+       "name": "More Button",
+       "stroke": "#FFFFFF26",
+       "effect": [
+        {
+         "type": "shadow",
+         "shadowType": "outer",
+         "color": "#00000040",
+         "offset": {
+          "x": 0,
+          "y": 4
+         },
+         "blur": 16
+        },
+        {
+         "type": "glass",
+         "tint": "#2C2C2EA6",
+         "refraction": 28,
+         "depth": 10,
+         "blur": 8
+        }
+       ],
+       "ref": "pVSun",
+       "descendants": {
+        "I2Ocq": {
+         "fill": "#FFFFFF"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Hero",
+     "width": "fill_container",
+     "gap": 14,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "text",
+       "name": "Title",
+       "fill": "#FFFFFF",
+       "fontSize": 34,
+       "fontWeight": "800",
+       "letterSpacing": -0.8,
+       "content": "Heute"
+      },
+      {
+       "type": "text",
+       "name": "Date Line",
+       "fill": "#8E8E93",
+       "fontSize": 15,
+       "fontWeight": "600",
+       "content": "Samstag, 13. Dezember"
+      },
+      {
+       "type": "frame",
+       "name": "Count Row",
+       "width": "fill_container",
+       "alignItems": "end",
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "frame",
+         "name": "Count Group",
+         "gap": 6,
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Done Count",
+           "fill": "#FFFFFF",
+           "fontSize": 96,
+           "fontWeight": "900",
+           "letterSpacing": -5,
+           "lineHeight": 0.9,
+           "content": "5"
+          },
+          {
+           "type": "text",
+           "name": "Total Count",
+           "fill": "#48484A",
+           "fontSize": 40,
+           "fontWeight": "800",
+           "letterSpacing": -1.5,
+           "lineHeight": 1.5,
+           "content": "/8"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "Streak",
+         "padding": [
+          0,
+          0,
+          10,
+          0
+         ],
+         "layout": "vertical",
+         "alignItems": "end",
+         "c": [
+          {
+           "type": "text",
+           "name": "Streak Value",
+           "fill": "#FFFFFF",
+           "fontSize": 28,
+           "fontWeight": "900",
+           "letterSpacing": -1,
+           "content": "12"
+          },
+          {
+           "type": "text",
+           "name": "Streak Label",
+           "fill": "#8E8E93",
+           "fontSize": 13,
+           "fontWeight": "600",
+           "content": "Tage in Folge"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Progress Segments",
+       "width": "fill_container",
+       "height": 20,
+       "gap": 5,
+       "c": [
+        {
+         "type": "rectangle",
+         "name": "Segment 1",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 2",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 3",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 4",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 5",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "$accent",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 6",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#FFFFFF1F",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 7",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#FFFFFF1F",
+         "cornerRadius": 5
+        },
+        {
+         "type": "rectangle",
+         "name": "Segment 8",
+         "width": "fill_container",
+         "height": 20,
+         "fill": "#FFFFFF1F",
+         "cornerRadius": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Overdue",
+     "width": "fill_container",
+     "gap": 8,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Overdue Head",
+       "width": "fill_container",
+       "padding": [
+        0,
+        4
+       ],
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "text",
+         "name": "Overdue Label",
+         "fill": "$accent",
+         "fontSize": 20,
+         "fontWeight": "800",
+         "letterSpacing": -0.4,
+         "content": "Überfällig"
+        },
+        {
+         "type": "text",
+         "name": "Overdue Count",
+         "fill": "#8E8E93",
+         "fontSize": 15,
+         "fontWeight": "600",
+         "lineHeight": 1.6,
+         "content": "1"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Overdue Card",
+       "width": "fill_container",
+       "fill": "#1C1C1E",
+       "cornerRadius": 26,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "ref",
+         "name": "Row Kfz-Versicherung kündigen",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "stroke": "#48484A"
+          },
+          "bZ36p": {
+           "content": "Kfz-Versicherung kündigen",
+           "fill": "#FFFFFF"
+          },
+          "JtbV1": {
+           "fill": "$accent",
+           "content": "Gestern, 18:00 · Zuhause"
+          },
+          "p0j53": {
+           "enabled": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frame",
+     "name": "Today",
+     "width": "fill_container",
+     "gap": 8,
+     "layout": "vertical",
+     "c": [
+      {
+       "type": "frame",
+       "name": "Today Head",
+       "width": "fill_container",
+       "padding": [
+        0,
+        4
+       ],
+       "justifyContent": "space_between",
+       "c": [
+        {
+         "type": "text",
+         "name": "Today Label",
+         "fill": "#FFFFFF",
+         "fontSize": 20,
+         "fontWeight": "800",
+         "letterSpacing": -0.4,
+         "content": "Geplant"
+        },
+        {
+         "type": "text",
+         "name": "Today Count",
+         "fill": "#8E8E93",
+         "fontSize": 15,
+         "fontWeight": "600",
+         "lineHeight": 1.6,
+         "content": "3 offen"
+        }
+       ]
+      },
+      {
+       "type": "frame",
+       "name": "Today Card",
+       "width": "fill_container",
+       "fill": "#1C1C1E",
+       "cornerRadius": 26,
+       "layout": "vertical",
+       "c": [
+        {
+         "type": "ref",
+         "name": "Row Pitch-Deck finalisieren",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "stroke": "#48484A"
+          },
+          "bZ36p": {
+           "content": "Pitch-Deck finalisieren",
+           "fill": "#FFFFFF"
+          },
+          "JtbV1": {
+           "fill": "#8E8E93",
+           "content": "11:30 · Arbeit"
+          },
+          "p0j53": {
+           "enabled": false
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "#FFFFFF1F"
+          }
+         ]
+        },
+        {
+         "type": "ref",
+         "name": "Row Laufen, 5 km",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "stroke": "#48484A"
+          },
+          "bZ36p": {
+           "content": "Laufen, 5 km",
+           "fill": "#FFFFFF"
+          },
+          "JtbV1": {
+           "fill": "#8E8E93",
+           "content": "18:00 · Täglich"
+          },
+          "p0j53": {
+           "enabled": false
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "#FFFFFF1F"
+          }
+         ]
+        },
+        {
+         "type": "ref",
+         "name": "Row Mama zurückrufen",
+         "width": "fill_container",
+         "ref": "iNTYq",
+         "descendants": {
+          "bPb7V": {
+           "type": "frame",
+           "id": "pAwyh",
+           "name": "Done",
+           "width": 24,
+           "height": 24,
+           "fill": "#FFFFFF",
+           "cornerRadius": 12,
+           "justifyContent": "center",
+           "alignItems": "center",
+           "children": [
+            {
+             "type": "icon",
+             "id": "FOIxH",
+             "name": "Done Icon",
+             "width": 14,
+             "height": 14,
+             "library": "lucide",
+             "icon": "check",
+             "weight": 700,
+             "fill": "#000000"
+            }
+           ]
+          },
+          "bZ36p": {
+           "fill": "#636366",
+           "content": "Mama zurückrufen"
+          },
+          "JtbV1": {
+           "fill": "#8E8E93",
+           "content": "Erledigt um 09:12"
+          },
+          "p0j53": {
+           "enabled": false
+          }
+         }
+        },
+        {
+         "type": "frame",
+         "name": "Separator",
+         "width": "fill_container",
+         "padding": [
+          0,
+          0,
+          0,
+          54
+         ],
+         "c": [
+          {
+           "type": "rectangle",
+           "name": "Line",
+           "width": "fill_container",
+           "height": 0.5,
+           "fill": "#FFFFFF1F"
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "name": "More Done Row",
+         "width": "fill_container",
+         "padding": [
+          13,
+          16,
+          13,
+          54
+         ],
+         "gap": 6,
+         "alignItems": "center",
+         "c": [
+          {
+           "type": "text",
+           "name": "More Done Label",
+           "width": "fill_container",
+           "fill": "#8E8E93",
+           "fontSize": 15,
+           "fontWeight": "500",
+           "content": "4 weitere erledigt",
+           "textGrowth": "fixed-width"
+          },
+          {
+           "type": "icon",
+           "name": "More Done Chevron",
+           "width": 16,
+           "height": 16,
+           "fill": "#C7C7CC",
+           "icon": "chevron-down"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ref",
+   "name": "Tab Bar",
+   "ref": "CeV7t",
+   "descendants": {
+    "mk6lR": {
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000040",
+       "offset": {
+        "x": 0,
+        "y": 4
+       },
+       "blur": 16
+      },
+      {
+       "type": "glass",
+       "tint": "#2C2C2EA6",
+       "refraction": 28,
+       "depth": 10,
+       "blur": 8
+      }
+     ],
+     "stroke": "#FFFFFF26"
+    },
+    "e8TuZ": {
+     "fill": "#FFFFFF1F"
+    },
+    "whWuw": {
+     "fill": "$accent"
+    },
+    "EuU8y": {
+     "fill": "$accent"
+    },
+    "XwP4j": {
+     "fill": "#00000000"
+    },
+    "cvv4P": {
+     "fill": "#FFFFFF"
+    },
+    "aLDiN": {
+     "fill": "#FFFFFF"
+    },
+    "vHR4M": {
+     "fill": "#00000000"
+    },
+    "H3g0g6": {
+     "fill": "#FFFFFF"
+    },
+    "ULw5M": {
+     "fill": "#FFFFFF"
+    },
+    "d5maU": {
+     "fill": "#00000000"
+    },
+    "eAAye": {
+     "fill": "#FFFFFF"
+    },
+    "OWfUq": {
+     "fill": "#FFFFFF"
+    },
+    "gs2as": {
+     "effect": [
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#FF4F0040",
+       "offset": {
+        "x": 0,
+        "y": 4
+       },
+       "blur": 14
+      },
+      {
+       "type": "glass",
+       "tint": "#FF4F00",
+       "refraction": 22,
+       "depth": 10,
+       "blur": 2
+      }
+     ]
+    }
+   },
+   "layoutPosition": "absolute",
+   "x": 0,
+   "y": 748
+  }
+ ]
+}
